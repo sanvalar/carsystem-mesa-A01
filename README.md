@@ -22,7 +22,7 @@ Con existencias, la API responde **en milisegundos**: calcula el precio y la vig
 - **Punto de reorden (INV-01)** por referencia en Inventario, tablero, Power BI y cierre de cotizaciones.
 - **Evaluación de la IA** (Gerencia → Evaluación): precisión sobre los 10 PQR del caso y resistencia a 3 ataques. Las instrucciones `v3` incluyen ocho casos de referencia.
 
-> **Isotipo provisional:** `app/static/img/isotipo.svg` es un trazo aproximado del tablero de marca. Reemplácelo por el archivo oficial exportado desde Canva o Figma (mismo nombre) y se actualizará en todas las pantallas.
+> **Logo oficial del equipo:** `app/static/img/` contiene los archivos del tablero de marca con fondo transparente: `isotipo.png`, `logotipo.png` (CAR azul, para fondo claro), `logotipo-claro.png` y `logo-vertical-claro.png` (CAR plateado, para fondo oscuro) y `favicon.png`. Las versiones claras solo cambian el azul de «CAR» y del descriptor a plateado, como en la versión del tablero sobre fondo oscuro.
 
 ## 1. Arranque con un solo comando
 
@@ -93,7 +93,7 @@ kit-seguridad/
 │   └── static/                    interfaz HTML/CSS/JS (solo habla con la API)
 │       ├── index.html · css/sitio.css · js/index.js   página pública (diseño del equipo)
 │       ├── login.html · panel.html · css/estilos.css  panel con la guía de marca
-│       ├── img/isotipo.svg                           isotipo (reemplazable)
+│       ├── img/                                      logo oficial: isotipo, logotipo (claro/oscuro), vertical y favicon
 │       └── fonts/                                    Rajdhani e Inter (OFL)
 ├── scripts/                       cargar_csv · preparar_env · servir · crear_usuario · respaldo · restaurar
 │                                  + práctica del kit: crear_practica · borrar_prueba · probar_hash · probar_controles

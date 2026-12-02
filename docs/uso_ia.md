@@ -14,7 +14,7 @@ El reto permite usar IA, incluido el código, siempre que se declare y se docume
 | Documentación (`README.md`, `docs/`) | Claude | Redacción inicial | Completar `despliegue.md` y `negocio.md` |
 | Instrucciones de Gemini (`prompts_ia` v1, v2, v3 con ocho casos y `clasificacion_pqr` v1) | Claude | Redacción inicial | Contenidos ajusta los casos y mide la precisión con los 10 PQR |
 | Adaptación de la página web del equipo | Claude | Pasó el HTML del equipo a archivos CSS/JS sin código en línea, lo conectó a la API y aplicó la guía de marca | El diseño original, la guía de marca y el tablero son del equipo |
-| Isotipo provisional (`img/isotipo.svg`) | Claude | Trazo vectorial aproximado del isotipo del tablero de marca | Reemplazar por el archivo oficial del equipo |
+| Logo en la interfaz (`app/static/img/`) | Claude | Recortó los archivos oficiales del equipo, les dejó el fondo transparente y creó las versiones para fondo oscuro (cambia el azul de «CAR» por plateado). Antes había dibujado un isotipo aproximado, que se descartó por no ser fiel | El diseño del logo es del equipo; revisar que las versiones claras respeten el tablero |
 
 **Lo que no hizo la IA:** las piezas gráficas, los diagramas y las plantillas del frente de negocio (Canva o Figma, sin imágenes generadas). Los datos son exclusivamente los CSV del caso.
 

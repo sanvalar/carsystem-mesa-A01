@@ -28,7 +28,13 @@ h1, h2, h3 { font-family: var(--titulos); font-weight: 700; }
 header.sitio { background: var(--blanco); border-bottom: 1px solid var(--linea); position: sticky; top: 0; z-index: 4; }
 .nav { height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .brand { display: flex; align-items: center; gap: 10px; }
-.brand img { width: 54px; height: auto; }
+.brand { gap: 12px; }
+.brand .iso { height: 46px; width: auto; }
+.brand .logotipo { height: 40px; width: auto; display: block; }
+.brand, .nav .btn { flex-shrink: 0; white-space: nowrap; }
+footer .brand .iso { height: 50px; }
+footer .brand .logotipo { height: 42px; }
+.hero-art .logo-hero { width: min(470px, 100%); height: auto; filter: drop-shadow(0 22px 30px #0008); }
 /* Logotipo según el tablero: Rajdhani Bold en cursiva, ancho y pesado; CAR azul (plata sobre oscuro), SYSTEM naranja, ® */
 .nombre { display: inline-block; font-family: var(--titulos); font-weight: 700; line-height: .9; letter-spacing: 1px;
   transform: skewX(-12deg) scaleX(1.08); transform-origin: left center; -webkit-text-stroke: .6px currentColor; color: var(--azul); }
@@ -75,7 +81,6 @@ footer .brand small { color: #A9B6C5; }
 .hero p { color: #BFCBDA; line-height: 1.8; max-width: 500px; }
 .hero-actions { display: flex; gap: 12px; margin-top: 26px; flex-wrap: wrap; }
 .hero-art { text-align: center; }
-.hero-art img { width: min(280px, 64%); filter: drop-shadow(0 24px 30px #0009); }
 .hero-art .tagline { display: inline-block; transform: skewX(-10deg); font-family: var(--titulos); font-weight: 600; font-size: clamp(24px, 2.6vw, 34px); margin-top: 18px; }
 .hero-art .tagline b { color: var(--naranja); margin-right: 10px; letter-spacing: -4px; }
 .hero-art .tagline span { color: var(--naranja); }
@@ -188,15 +193,22 @@ footer a:hover { color: var(--naranja-2); }
 .resultado dd { margin: 0; font-weight: 600; }
 .resultado .nota { font-size: 12.5px; color: var(--acero-osc); }
 
+@media (max-width: 1040px) {
+  .brand .iso { height: 38px; }
+  .brand .logotipo { height: 31px; }
+  .links { gap: 14px; }
+}
 @media (max-width: 900px) {
   .search { grid-template-columns: 1fr 1fr; }
   .search .q { grid-column: 1 / -1; }
   .grid { grid-template-columns: 1fr 1fr; }
 }
-@media (max-width: 760px) {
+@media (max-width: 860px) {
   .links { display: none; }
+}
+@media (max-width: 760px) {
   .hero-grid { grid-template-columns: 1fr; padding: 50px 0 30px; }
-  .hero-art img { width: 170px; }
+  .hero-art .logo-hero { width: min(330px, 92%); }
   .trust-grid { grid-template-columns: 1fr 1fr; }
   .about, .faq { grid-template-columns: 1fr; }
   .pilares { grid-template-columns: 1fr; }
@@ -211,5 +223,7 @@ footer a:hover { color: var(--naranja-2); }
   .head p { margin-top: 10px; }
   .nav { height: 66px; }
   .brand .nombre { font-size: 23px; }
+  .brand .iso { height: 36px; }
+  .brand .logotipo { height: 28px; }
   .nav .btn { padding: 10px 12px; font-size: 13px; }
 }
