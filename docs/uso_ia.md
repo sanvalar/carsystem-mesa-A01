@@ -10,7 +10,7 @@ El reto permite usar IA, incluido el código, siempre que se declare y se docume
 | Código de la API (`app/`) | Claude | Generó routers, servicios, reglas de precio, seguridad e integraciones | Revisión de reglas de negocio con E-Commerce (márgenes, oferta, umbrales) |
 | `db/schema.sql` y `app/carga.py` | Claude | Generó el esquema y el cargador. **La tabla de compatibilidades fue interpretada por la IA** a partir del texto de `productos.csv` | Contrastar cada fila con el CSV original |
 | Interfaz (`app/static/`) | Claude | HTML, CSS y JS de las pantallas | El frente de Contenidos ajusta la guía de estilo y los textos |
-| Pruebas (`tests/`) | Claude | 39 pruebas automáticas | Agregar los casos del frente de negocio |
+| Pruebas (`tests/`) | Claude | 51 pruebas automáticas | Agregar los casos del frente de negocio |
 | Documentación (`README.md`, `docs/`) | Claude | Redacción inicial | Completar `despliegue.md` y `negocio.md` |
 | Instrucciones de Gemini (`prompts_ia` v1, v2, v3 con ocho casos y `clasificacion_pqr` v1) | Claude | Redacción inicial | Contenidos ajusta los casos y mide la precisión con los 10 PQR |
 | Adaptación de la página web del equipo | Claude | Pasó el HTML del equipo a archivos CSS/JS sin código en línea, lo conectó a la API y aplicó la guía de marca | El diseño original, la guía de marca y el tablero son del equipo |
