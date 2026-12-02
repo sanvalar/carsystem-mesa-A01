@@ -61,7 +61,7 @@ class Config:
 
     # Integraciones
     gemini_api_key: str = field(default_factory=lambda: _env("GEMINI_API_KEY"))
-    gemini_modelo: str = field(default_factory=lambda: _env("GEMINI_MODELO", "gemini-3.5-flash"))
+    gemini_modelo: str = field(default_factory=lambda: _env("GEMINI_MODELO", "gemini-3.1-flash-lite"))
     gemini_timeout: float = field(default_factory=lambda: _env_float("GEMINI_TIMEOUT_SEG", 10))
     make_webhook_url: str = field(default_factory=lambda: _env("MAKE_WEBHOOK_URL"))
     make_timeout: float = field(default_factory=lambda: _env_float("MAKE_TIMEOUT_SEG", 6))
