@@ -1,0 +1,9 @@
+# Fin de línea consistente: LF en el repositorio, CRLF solo para scripts de Windows
+* text=auto eol=lf
+*.bat text eol=crlf
+*.sh text eol=lf
+*.woff2 binary
+*.png binary
+*.jpg binary
+*.pbix binary
+*.db binary
