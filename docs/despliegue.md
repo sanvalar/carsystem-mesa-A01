@@ -1,9 +1,9 @@
-# Despliegue: Carsystem Conecta (Mesa B-05)
+# Despliegue: Carsystem Conecta (Mesa A01)
 
 ## Dónde quedó publicado
 - Opción: ___ (local con un comando / Render / Railway / otra)
 - URL del MVP: ___ (debe ser https://)
-- Repositorio: ___
+- Repositorio: https://github.com/sanvalar/carsystem-mesa-A01
 
 ## Por qué elegimos esta opción
 ___

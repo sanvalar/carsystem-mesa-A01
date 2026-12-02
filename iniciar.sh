@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Carsystem Conecta (Mesa B-05) · arranque con un solo comando (Linux / macOS)
+# Carsystem Conecta (Mesa A01) · arranque con un solo comando (Linux / macOS)
 #   ./iniciar.sh              instala, prepara .env, crea la base (si no existe), carga los CSV,
 #                             hace un respaldo inicial y levanta la API
 #   ./iniciar.sh --reiniciar  guarda la base actual en respaldos/ y la vuelve a crear desde los CSV

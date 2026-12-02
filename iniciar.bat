@@ -1,5 +1,5 @@
 @echo off
-REM Carsystem Conecta (Mesa B-05) - arranque con un solo comando (Windows)
+REM Carsystem Conecta (Mesa A01) - arranque con un solo comando (Windows)
 REM   iniciar.bat              instala, prepara .env, crea la base, carga los CSV, respalda y levanta la API
 REM   iniciar.bat --reiniciar  guarda la base actual en respaldos\ y la vuelve a crear desde los CSV
 setlocal

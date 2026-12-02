@@ -1,10 +1,10 @@
-Mesa: carsystem-mesa-b05
+Mesa: carsystem-mesa-A01
 Integrantes:
 - Nombre Apellido · frente
 - Nombre Apellido · frente
 
 URL del MVP:
 URL de la API (/docs):
-Repositorio:
+Repositorio: https://github.com/sanvalar/carsystem-mesa-A01
 
 (Los usuarios de prueba se entregan en el formulario docente, nunca en este archivo.)

@@ -1,4 +1,4 @@
-"""Integración con el kit de seguridad del equipo (Mesa B-05)."""
+"""Integración con el kit de seguridad del equipo (Mesa A01)."""
 import sqlite3
 
 from app import config as cfg

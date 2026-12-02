@@ -1,4 +1,4 @@
-# Carsystem Conecta · MVP de cotización rápida (Mesa B-05)
+# Carsystem Conecta · MVP de cotización rápida (Mesa A01)
 
 MVP con una **API propia (FastAPI) como núcleo** y una base **SQLite relacional** para reducir el tiempo de respuesta en la venta de Carsystem.
 
