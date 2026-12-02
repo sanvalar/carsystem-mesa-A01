@@ -1,0 +1,46 @@
+# Despliegue en Render (plan gratuito, HTTPS automático). Ver docs/despliegue.md.
+# En Render: New → Blueprint → elegir este repositorio. Render pide solo los valores marcados
+# con sync: false (claves de Gemini y Make); el resto se configura o se genera al azar aquí.
+services:
+  - type: web
+    name: carsystem-mesa-a01
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    # Disco efímero: en cada arranque se crea la base desde los 9 CSV y se crean los usuarios de prueba.
+    startCommand: python scripts/cargar_csv.py && python scripts/servir.py
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.13"
+      - key: HOST
+        value: 0.0.0.0
+      - key: FORZAR_HTTPS
+        value: "true"
+      - key: FORWARDED_ALLOW_IPS
+        value: "*"
+      - key: ZONA_HORARIA
+        value: America/Bogota
+      - key: GEMINI_MODELO
+        value: gemini-3.1-flash-lite
+      # Prueba del jurado: recordatorio a los 2 minutos
+      - key: SEGUIMIENTO_MINUTOS
+        value: "2"
+      - key: SEGUIMIENTO_INTERVALO_SEG
+        value: "15"
+      # Secretos generados al azar por Render (se consultan en Environment; nunca en el repositorio)
+      - key: SECRET_KEY
+        generateValue: true
+      - key: POWERBI_TOKEN
+        generateValue: true
+      - key: CLAVE_GERENCIA
+        generateValue: true
+      - key: CLAVE_ASESOR
+        generateValue: true
+      - key: CLAVE_CLIENTE
+        generateValue: true
+      # Claves de integraciones: las escribe el equipo en Render al crear el servicio
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: MAKE_WEBHOOK_URL
+        sync: false

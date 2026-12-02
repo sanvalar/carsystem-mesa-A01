@@ -71,7 +71,9 @@ class Config:
     smtp_password: str = field(default_factory=lambda: _env("SMTP_PASSWORD"))
     smtp_remitente: str = field(default_factory=lambda: _env("SMTP_REMITENTE", "Carsystem <no-responder@carsystem.local>"))
     smtp_tls: bool = field(default_factory=lambda: _env("SMTP_TLS", "true").lower() == "true")
-    url_publica: str = field(default_factory=lambda: _env("URL_PUBLICA", "http://127.0.0.1:8000").rstrip("/"))
+    # En Render, RENDER_EXTERNAL_URL trae la URL https del servicio (enlaces de baja y posventa).
+    url_publica: str = field(default_factory=lambda: _env_alias(
+        "URL_PUBLICA", "RENDER_EXTERNAL_URL", defecto="http://127.0.0.1:8000").rstrip("/"))
 
     # Relacionamiento
     seguimiento_minutos: float = field(default_factory=lambda: _env_float("SEGUIMIENTO_MINUTOS", 1440))
