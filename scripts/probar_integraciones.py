@@ -50,7 +50,7 @@ else:
         codigo = exc.response.status_code
         pista = {400: "clave inválida o petición rechazada", 403: "clave sin permiso para la API de Gemini",
                  404: f"el modelo {c.gemini_modelo!r} no existe; cambie GEMINI_MODELO",
-                 429: "límite de cuota alcanzado; espere un minuto"}.get(codigo, "")
+                 429: "cuota agotada (el plan gratis tiene límite por minuto y por día; vea https://ai.dev/rate-limit)"}.get(codigo, "")
         linea(False, f"Gemini respondió HTTP {codigo} {pista}")
     except Exception as exc:
         linea(False, f"Gemini falló: {type(exc).__name__}: {str(exc)[:200]}")

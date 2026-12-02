@@ -10,6 +10,7 @@ import json
 import logging
 import re
 import sqlite3
+import time
 
 import httpx
 
@@ -240,6 +241,29 @@ def evaluar(conn: sqlite3.Connection) -> dict:
     }
 
 
+# Reintentos ante 429 (límite de peticiones del plan gratis) y 503 (modelo saturado).
+REINTENTOS_GEMINI = 2
+ESPERA_MAXIMA_SEG = 30.0
+_esperar = time.sleep  # se reemplaza en las pruebas
+
+
+def _segundos_de_espera(r: httpx.Response, intento: int) -> float | None:
+    """Usa la espera que sugiere Google (Retry-After o RetryInfo.retryDelay); si no hay, 2 s, 4 s…
+    Devuelve None si la espera pasa de ESPERA_MAXIMA_SEG (p. ej. cuota diaria agotada): no vale la pena reintentar."""
+    sugerida = None
+    try:
+        sugerida = float(r.headers.get("retry-after", ""))
+    except ValueError:
+        try:
+            for d in r.json().get("error", {}).get("details", []):
+                if str(d.get("@type", "")).endswith("RetryInfo"):
+                    sugerida = float(str(d.get("retryDelay", "")).rstrip("s"))
+        except Exception:
+            pass
+    espera = sugerida if sugerida is not None else 2.0 * (2 ** intento)
+    return None if espera > ESPERA_MAXIMA_SEG else max(0.5, espera)
+
+
 def _llamar_gemini(instrucciones: str, expediente: str) -> dict:
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{cfg.config.gemini_modelo}:generateContent"
     cuerpo = {
@@ -252,7 +276,17 @@ def _llamar_gemini(instrucciones: str, expediente: str) -> dict:
     if "flash" in cfg.config.gemini_modelo:
         cuerpo["generationConfig"]["thinkingConfig"] = {"thinkingBudget": 0}
     with httpx.Client(timeout=cfg.config.gemini_timeout) as cliente:
-        r = cliente.post(url, json=cuerpo, headers={"x-goog-api-key": cfg.config.gemini_api_key})
+        for intento in range(REINTENTOS_GEMINI + 1):
+            r = cliente.post(url, json=cuerpo, headers={"x-goog-api-key": cfg.config.gemini_api_key})
+            if r.status_code not in (429, 503) or intento == REINTENTOS_GEMINI:
+                break
+            espera = _segundos_de_espera(r, intento)
+            if espera is None:
+                log.warning("Gemini respondió %s y pide esperar demasiado (¿cuota diaria agotada?); "
+                            "se usa la contingencia", r.status_code)
+                break
+            log.info("Gemini respondió %s; reintento %d en %.1f s", r.status_code, intento + 1, espera)
+            _esperar(espera)
         r.raise_for_status()
         datos = r.json()
     texto = datos["candidates"][0]["content"]["parts"][0]["text"]

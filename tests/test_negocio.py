@@ -61,3 +61,48 @@ def test_pagina_publica_y_marca(cliente):
     assert "El sistema que" in html and "sitio.css" in html and "<script>" not in html  # sin scripts en línea
     assert cliente.get("/static/img/isotipo.svg").status_code == 200
     assert cliente.get("/static/fonts/rajdhani-latin-700-normal.woff2").status_code == 200
+
+
+def _gemini_simulado(monkeypatch, respuestas):
+    """Reemplaza la red: cada llamada a Gemini consume la siguiente (código, cuerpo, encabezados)."""
+    import httpx
+    llamadas, esperas = [], []
+
+    def manejador(request):
+        llamadas.append(request)
+        codigo, cuerpo, encabezados = respuestas[min(len(llamadas), len(respuestas)) - 1]
+        return httpx.Response(codigo, json=cuerpo, headers=encabezados)
+
+    cliente_real = httpx.Client
+    monkeypatch.setattr(ia.httpx, "Client", lambda **kw: cliente_real(transport=httpx.MockTransport(manejador), **kw))
+    monkeypatch.setattr(ia, "_esperar", esperas.append)
+    monkeypatch.setattr(cfg.config, "gemini_api_key", "clave-falsa")
+    return llamadas, esperas
+
+
+def test_gemini_reintenta_ante_429_y_503(monkeypatch):
+    ok = {"candidates": [{"content": {"parts": [{"text": '{"urgencia": "media", "borrador": "Hola"}'}]}}]}
+    limite = {"error": {"code": 429, "details": [{"@type": "type.googleapis.com/google.rpc.RetryInfo", "retryDelay": "7s"}]}}
+    llamadas, esperas = _gemini_simulado(monkeypatch, [(429, limite, {}), (503, {}, {}), (200, ok, {})])
+    assert ia._llamar_gemini("instrucciones", "expediente")["urgencia"] == "media"
+    assert len(llamadas) == 3
+    assert esperas == [7.0, 4.0]  # respeta retryDelay; sin sugerencia usa 2 s, 4 s…
+
+
+def test_gemini_no_reintenta_si_la_cuota_diaria_se_agoto(monkeypatch):
+    import httpx
+    import pytest
+    diaria = {"error": {"code": 429, "details": [{"@type": "type.googleapis.com/google.rpc.RetryInfo", "retryDelay": "22573s"}]}}
+    llamadas, esperas = _gemini_simulado(monkeypatch, [(429, diaria, {})])
+    with pytest.raises(httpx.HTTPStatusError):
+        ia._llamar_gemini("instrucciones", "expediente")
+    assert len(llamadas) == 1 and esperas == []  # falla rápido y la API pasa a contingencia
+
+
+def test_gemini_saturado_termina_en_contingencia(monkeypatch):
+    import httpx
+    import pytest
+    llamadas, esperas = _gemini_simulado(monkeypatch, [(503, {}, {})])
+    with pytest.raises(httpx.HTTPStatusError):
+        ia._llamar_gemini("instrucciones", "expediente")
+    assert len(llamadas) == ia.REINTENTOS_GEMINI + 1 and esperas == [2.0, 4.0]
