@@ -28,10 +28,26 @@ h1, h2, h3 { font-family: var(--titulos); font-weight: 700; }
 header.sitio { background: var(--blanco); border-bottom: 1px solid var(--linea); position: sticky; top: 0; z-index: 4; }
 .nav { height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .brand { display: flex; align-items: center; gap: 10px; }
-.brand img { width: 44px; height: 44px; }
-.brand .nombre { font-family: var(--titulos); font-weight: 700; font-size: 27px; letter-spacing: .5px; line-height: .95; }
-.brand .nombre span { color: var(--naranja); }
-.brand small { display: block; font-family: var(--titulos); font-weight: 600; font-size: 10px; letter-spacing: 3.2px; color: var(--acero); margin-top: 3px; }
+.brand img { width: 54px; height: auto; }
+/* Logotipo según el tablero: Rajdhani Bold en cursiva, ancho y pesado; CAR azul (plata sobre oscuro), SYSTEM naranja, ® */
+.nombre { display: inline-block; font-family: var(--titulos); font-weight: 700; line-height: .9; letter-spacing: 1px;
+  transform: skewX(-12deg) scaleX(1.08); transform-origin: left center; -webkit-text-stroke: .6px currentColor; color: var(--azul); }
+.nombre span { color: var(--naranja); background: linear-gradient(180deg, #FFA35C 0%, #FF6B00 55%, #D95200 100%);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; -webkit-text-stroke: .6px #F26500; }
+.nombre::after { content: "®"; font-size: .34em; vertical-align: super; margin-left: 2px; -webkit-text-stroke: 0; color: inherit; }
+.nombre.plata, footer .nombre { color: #DDE3EA; background: linear-gradient(180deg, #FFFFFF 0%, #DDE3EA 50%, #9AA6B3 100%);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; -webkit-text-stroke: .6px #C9D1DA; }
+.nombre.plata span, footer .nombre span { -webkit-text-fill-color: transparent; }
+.nombre.plata::after, footer .nombre::after { -webkit-text-fill-color: #DDE3EA; }
+.brand .nombre { font-size: 30px; margin-right: 6px; }
+.brand small { display: block; font-family: var(--titulos); font-weight: 600; font-size: 9.5px; letter-spacing: 3.6px; color: var(--acero); margin-top: 4px; }
+footer .brand small { color: #A9B6C5; }
+/* Lockup grande del tablero (hero): isotipo, CARSYSTEM®, REPUESTOS AUTOMOTRICES entre líneas naranjas y eslogan */
+.lockup { display: inline-flex; flex-direction: column; align-items: center; }
+.lockup .nombre { font-size: clamp(46px, 6.2vw, 76px); margin-right: 18px; }
+.lockup .subt { display: flex; align-items: center; gap: 12px; width: 100%; margin-top: 10px; font-family: var(--titulos); font-weight: 600;
+  font-size: clamp(11px, 1.25vw, 15px); letter-spacing: .5em; color: var(--blanco); white-space: nowrap; }
+.lockup .subt::before, .lockup .subt::after { content: ""; flex: 1; height: 2px; min-width: 18px; background: var(--naranja); }
 .links { display: flex; gap: 24px; font-size: 14px; font-weight: 600; }
 .links a:hover { color: var(--naranja); }
 
@@ -59,8 +75,9 @@ header.sitio { background: var(--blanco); border-bottom: 1px solid var(--linea);
 .hero p { color: #BFCBDA; line-height: 1.8; max-width: 500px; }
 .hero-actions { display: flex; gap: 12px; margin-top: 26px; flex-wrap: wrap; }
 .hero-art { text-align: center; }
-.hero-art img { width: min(300px, 70%); filter: drop-shadow(0 24px 30px #0009); }
-.hero-art .tagline { font-family: var(--titulos); font-weight: 600; font-size: 30px; font-style: italic; margin-top: 6px; }
+.hero-art img { width: min(280px, 64%); filter: drop-shadow(0 24px 30px #0009); }
+.hero-art .tagline { display: inline-block; transform: skewX(-10deg); font-family: var(--titulos); font-weight: 600; font-size: clamp(24px, 2.6vw, 34px); margin-top: 18px; }
+.hero-art .tagline b { color: var(--naranja); margin-right: 10px; letter-spacing: -4px; }
 .hero-art .tagline span { color: var(--naranja); }
 .datos-vivos { display: flex; gap: 22px; margin-top: 28px; flex-wrap: wrap; }
 .datos-vivos div { border-left: 3px solid var(--naranja); padding-left: 10px; }
@@ -143,7 +160,7 @@ footer .cols { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 24px; }
 footer p, footer li { color: #A9B6C5; font-size: 13px; }
 footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
 footer h3 { font-size: 18px; margin: 0 0 10px; }
-footer .tag { font-family: var(--titulos); font-style: italic; font-size: 22px; color: var(--blanco); }
+footer .tag { display: inline-block; transform: skewX(-10deg); font-family: var(--titulos); font-size: 22px; color: var(--blanco); }
 footer .tag span { color: var(--naranja); }
 footer .legal { border-top: 1px solid #ffffff1f; margin-top: 26px; padding-top: 16px; font-size: 12px; color: #8494A7; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
 footer a:hover { color: var(--naranja-2); }
@@ -193,6 +210,6 @@ footer a:hover { color: var(--naranja-2); }
   .head { display: block; }
   .head p { margin-top: 10px; }
   .nav { height: 66px; }
-  .brand .nombre { font-size: 22px; }
+  .brand .nombre { font-size: 23px; }
   .nav .btn { padding: 10px 12px; font-size: 13px; }
 }
