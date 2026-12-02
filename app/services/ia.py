@@ -247,6 +247,10 @@ def _llamar_gemini(instrucciones: str, expediente: str) -> dict:
         "contents": [{"role": "user", "parts": [{"text": expediente}]}],
         "generationConfig": {"temperature": 0.2, "responseMimeType": "application/json", "maxOutputTokens": 600},
     }
+    # Los modelos 2.5 "piensan" y ese razonamiento consume maxOutputTokens: el JSON podría llegar cortado.
+    # En los flash se desactiva (thinkingBudget=0); la tarea es corta y no lo necesita.
+    if "flash" in cfg.config.gemini_modelo:
+        cuerpo["generationConfig"]["thinkingConfig"] = {"thinkingBudget": 0}
     with httpx.Client(timeout=cfg.config.gemini_timeout) as cliente:
         r = cliente.post(url, json=cuerpo, headers={"x-goog-api-key": cfg.config.gemini_api_key})
         r.raise_for_status()

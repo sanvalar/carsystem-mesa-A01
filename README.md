@@ -117,6 +117,8 @@ Todas están en `.env.example` con comentarios. Las principales:
 | `SEGUIMIENTO_MINUTOS` | Plazo del recordatorio (24 h) | Para la prueba del jurado use `2` |
 | `FORZAR_HTTPS` | Redirección a HTTPS y HSTS | `false` en local |
 
+Para comprobar Gemini y Make después de llenar `.env` (no muestra las claves ni toca la base): `python scripts/probar_integraciones.py`.
+
 ## 4. Uso: los seis pasos del flujo
 
 1. **Catálogo:** el cliente elige marca, línea y año y ve las 12 referencias con precio y existencias.
