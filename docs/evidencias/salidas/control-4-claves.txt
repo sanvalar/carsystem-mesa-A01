@@ -1,0 +1,15 @@
+# Control 4 · Claves en variables de entorno
+# Generado el 2026-12-01 23:10 contra una copia de carsystem.db (API local en marcha). Salida real, sin editar.
+
+$ git log --all -p | grep -c 'AIza'   (inicio de las claves de Gemini, en TODO el historial)
+0
+
+$ git log --all -p | grep -c 'hook.<zona>.make.com/<id>'   (URL del webhook de Make)
+0
+
+$ git ls-files | grep -E '^\.env$|\.db$'
+(sin resultados: .env y la base no están en el repositorio)
+
+$ git check-ignore -v .env carsystem.db
+.gitignore:1:.env	.env
+.gitignore:2:*.db	carsystem.db

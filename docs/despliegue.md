@@ -45,7 +45,7 @@
 - [x] Base SQLite fuera de carpetas públicas; nunca en el navegador ni en un sitio estático.
 - [x] Claves en las variables de entorno de la plataforma.
 - [x] Usuarios de prueba sin contraseñas por defecto.
-- [ ] Verificación en dos pasos en GitHub, Make, Google y la plataforma.
+- [ ] Verificación en dos pasos: ✅ [Google](../capturas/2fa-google.png), ✅ [GitHub](../capturas/2fa-github.png), ✅ [Make](../capturas/2fa-make.png) · ⏳ Render (pendiente).
 - [x] Alerta de presupuesto: no aplica, Render gratuito no pidió tarjeta. *(Si Google AI Studio o Make se pasan a pago, crear la alerta.)*
 - [x] Power BI consulta un endpoint de solo lectura con token; no se conecta a la base.
 

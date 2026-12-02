@@ -1,0 +1,17 @@
+# Control 6 · Usuario y hora de cada cambio
+# Generado el 2026-12-01 23:10 contra una copia de carsystem.db (API local en marcha). Salida real, sin editar.
+
+Cotización nueva Q098 (respuesta automática):
+  estado = Enviada
+
+Cierre por el asesor:
+POST /api/cotizaciones/Q098/cierre  cuerpo={"resultado": "Ganada", "motivo": "Rapidez de respuesta"}
+  → HTTP 200  {"cotizacion":"Q098","resultado":"Ganada","motivo":"Rapidez de respuesta","venta":"V045","recuperada_tras_recordatorio":false,"stock_disponible":8,"punto_reorden":7,"alerta_reorden":false}
+
+$ SELECT fecha, usuario, accion, entidad_id, campo, valor_anterior, valor_nuevo FROM auditoria ORDER BY id DESC LIMIT 6;
+  2026-12-01 23:10:59 | asesor.prueba@carsystem.test | cotizacion_cerrada | Q098 | estado | Enviada | Ganada
+  2026-12-01 23:10:59 | publico | solicitud_creada | Q098 | None | None | None
+  2026-12-01 23:10:59 | publico | solicitud_creada | Q097 | None | None | None
+  2026-12-01 23:10:59 | gerencia.prueba@carsystem.test | precio_cambiado | FR-101 | precio_cop | 128000 | 129000
+  2026-12-01 23:10:59 | asesor.prueba@carsystem.test | login_fallido | asesor.prueba@carsystem.test | None | None | None
+  2026-12-01 23:10:58 | gerencia.prueba@carsystem.test | login | 1 | None | None | None

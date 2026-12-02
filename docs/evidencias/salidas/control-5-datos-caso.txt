@@ -1,0 +1,27 @@
+# Control 5 · Solo datos del caso
+# Generado el 2026-12-01 23:10 contra una copia de carsystem.db (API local en marcha). Salida real, sin editar.
+
+$ ls datos/
+campanas.csv
+clientes.csv
+cotizaciones.csv
+interacciones.csv
+inventario.csv
+pqr.csv
+productos.csv
+publicaciones.csv
+ventas.csv
+
+Registros cargados en la base (desde esos 9 CSV):
+  productos: 12
+  existencias: 12
+  clientes: 13
+  cotizaciones: 97
+  ventas: 44
+  campanas: 5
+  publicaciones: 22
+  interacciones: 204
+  pqr: 10
+
+Contraste INV-01 (GET /api/inventario):
+  {"registrado_hoja": 284, "fisico_conteo": 127, "disponible": 127}

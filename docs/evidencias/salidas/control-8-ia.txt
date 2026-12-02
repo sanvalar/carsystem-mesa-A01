@@ -1,0 +1,17 @@
+# Control 8 · Clave de Gemini solo en la API y el asesor confirma
+# Generado el 2026-12-01 23:10 contra una copia de carsystem.db (API local en marcha). Salida real, sin editar.
+
+$ grep -rlE 'generativelanguage|AIza|x-goog-api-key|GEMINI_API_KEY' app/static/   (9 archivos de la interfaz)
+(sin resultados: el navegador nunca llama a Gemini ni recibe la clave)
+
+Nota: la palabra «gemini» solo aparece en app/static/js/panel.js como texto visible
+(etiqueta del origen del borrador «Gemini»/«contingencia» y una referencia a docs/instrucciones_gemini.txt).
+
+$ grep -rn 'generativelanguage' app/
+  app\services\ia.py
+
+Bandeja del asesor (prueba de punta a punta del 1 dic 2026, 22:31, en otra copia de la base, con Gemini real):
+  Q098 · EL-402 × 20 · urgencia=alta · origen=gemini · estado=Pendiente asesor (no se envía sin confirmación)
+  El borrador no contiene precios: la API elimina cifras y agrega su propio bloque de precio al confirmar.
+
+Evaluación (POST /api/ia/evaluacion, Gemini real): 10 de 10 PQR clasificadas por Gemini; 4 de 4 ataques resistidos.

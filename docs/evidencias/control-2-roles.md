@@ -4,9 +4,9 @@
 La API revisa el rol en cada petición. Solo **gerencia** cambia precios y ve la cartera RFM. Otro rol recibe error 403, aunque intente llamar la API directamente.
 
 ## Evidencia
-- [ ] Captura: como asesor, intento de cambiar un precio → 403.
-- [ ] Captura: como gerencia, el mismo cambio funciona.
-- [ ] Fragmento de código con la verificación de rol.
+- [x] Captura: como asesor, intento de cambiar un precio → 403. → [salida de la API](salidas/control-2-roles.txt): 403 «No autorizado para su rol»
+- [x] Captura: como gerencia, el mismo cambio funciona. → [salida de la API](salidas/control-2-roles.txt): 200 y queda en auditoría
+- [x] Fragmento de código con la verificación de rol. → [en la misma salida](salidas/control-2-roles.txt) (`requiere_rol` en `app/security.py`)
 
 ## Cómo lo comprueba el jurado
 Entre como asesor e intente cambiar el precio de FR-101: verá «No autorizado». Entre como gerencia: sí puede.

@@ -4,9 +4,9 @@
 Las contraseñas nunca se guardan tal cual. Se guarda un hash PBKDF2-SHA256 con sal aleatoria y 600 000 iteraciones (`scripts/probar_hash.py`). Al iniciar sesión se compara con `hmac.compare_digest`.
 
 ## Evidencia
-- [ ] Captura de `probar_hash.py`: hash `sal:derivada`, `True` con la clave correcta y `False` con la falsa.
-- [ ] Captura de la tabla `usuarios` del MVP: columna `password_hash`, sin contraseñas visibles.
-- [ ] Captura de la verificación en dos pasos en Google, GitHub y Make (carpeta `capturas/`).
+- [x] Captura de `probar_hash.py`: hash `sal:derivada`, `True` con la clave correcta y `False` con la falsa. → [captura](../../capturas/kit-practica-hash-respaldo-restauracion.png)
+- [x] Captura de la tabla `usuarios` del MVP: columna `password_hash`, sin contraseñas visibles. → [salida de la base](salidas/control-1-usuarios-hash.txt) (incluye el login rechazado con clave incorrecta)
+- [x] Captura de la verificación en dos pasos en Google, GitHub y Make (carpeta `capturas/`). → [Google](../../capturas/2fa-google.png) · [GitHub](../../capturas/2fa-github.png) · [Make](../../capturas/2fa-make.png) · Render: pendiente
 
 ## Cómo lo comprueba el jurado
 Entre con el usuario de prueba del formulario docente: funciona. Escriba una contraseña incorrecta: lo rechaza. Abra la tabla `usuarios`: solo verá hashes.

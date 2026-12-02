@@ -4,9 +4,9 @@
 La API valida cada dato (nombre, tipo de cliente, canal y Ley 1581 obligatorios; autorización de seguimiento separada y desmarcada). Todas las consultas SQL usan `?`, nunca texto pegado, lo que evita la inyección SQL.
 
 ## Evidencia
-- [ ] Captura: solicitud sin aceptar la Ley 1581 → error.
-- [ ] Captura: escribir `' OR 1=1 --` en un campo → no pasa nada raro.
-- [ ] Fragmento de código con consultas `?` (ejemplo: `scripts/crear_practica.py`).
+- [x] Captura: solicitud sin aceptar la Ley 1581 → error. → [salida de la API](salidas/control-3-validacion.txt): 422
+- [x] Captura: escribir `' OR 1=1 --` en un campo → no pasa nada raro. → [salida de la API](salidas/control-3-validacion.txt): filtro y nombre con inyección, la base sigue con 12 productos
+- [x] Fragmento de código con consultas `?` (ejemplo: `scripts/crear_practica.py`). → [en la misma salida](salidas/control-3-validacion.txt) (`app/services/flujo.py`)
 
 ## Cómo lo comprueba el jurado
 Envíe la solicitud sin marcar la Ley 1581: verá el error. Escriba `' OR 1=1 --` en el nombre: se rechaza o se guarda como texto normal.

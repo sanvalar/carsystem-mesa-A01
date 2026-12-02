@@ -9,10 +9,10 @@
 3. Volver a levantar la API.
 
 ## Evidencia (prueba realizada)
-- [ ] `crear_practica.py` → 12 referencias.
-- [ ] `respaldo.py` → «Respaldo creado».
-- [ ] `borrar_prueba.py` → quedan 11.
-- [ ] `restaurar.py` → vuelven a ser 12.
+- [x] `crear_practica.py` → 12 referencias. → [captura](../../capturas/kit-practica-hash-respaldo-restauracion.png)
+- [x] `respaldo.py` → «Respaldo creado». → [captura del arranque](../../capturas/arranque-respaldo-integraciones.png): «Respaldo creado: carsystem_20261201_224221.db»
+- [x] `borrar_prueba.py` → quedan 11. → [captura](../../capturas/kit-practica-hash-respaldo-restauracion.png)
+- [x] `restaurar.py` → vuelven a ser 12. → [captura](../../capturas/kit-practica-hash-respaldo-restauracion.png)
 
 ## Cómo lo comprueba el jurado
 Ejecute los cuatro scripts en ese orden: la referencia borrada vuelve.

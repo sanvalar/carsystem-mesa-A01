@@ -1,0 +1,14 @@
+# Control 1 · Autenticación con hash
+# Generado el 2026-12-01 23:10 contra una copia de carsystem.db (API local en marcha). Salida real, sin editar.
+
+$ sqlite3 carsystem.db "SELECT usuario, rol, password_hash FROM usuarios;"
+
+gerencia.prueba@carsystem.test | gerencia | pbkdf2_sha256$600000$/fFW48zEnCOPbK/q4YwFpQ==$q++VNiO4m9/LCKLK67V4y3mle5vibmX0M8SCLvfoX10=
+asesor.prueba@carsystem.test | asesor | pbkdf2_sha256$600000$4P/C1htn0RDe4Bl2qfH44A==$/Zn8ef9VqEJVTqXcgxA0jpiXrh5F+4b6VSnGQOkfRWU=
+cliente.prueba@carsystem.test | cliente | pbkdf2_sha256$600000$9J6jGGd4qETuA1//ORdUKw==$wQ6prkq20m72kY0JTSCHWlDaDNMxEw59ognsl7RwNyA=
+
+Solo hay hashes PBKDF2-SHA256 con sal; ninguna contraseña en texto plano.
+
+Intento con contraseña incorrecta:
+POST /api/auth/login  cuerpo={"usuario": "asesor.prueba@carsystem.test", "password": "ClaveIncorrecta123"}
+  → HTTP 401  {"detail":"Usuario o contraseña incorrectos."}

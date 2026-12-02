@@ -1,0 +1,39 @@
+# Control 2 · Rol verificado en la API; solo gerencia cambia precios
+# Generado el 2026-12-01 23:10 contra una copia de carsystem.db (API local en marcha). Salida real, sin editar.
+
+Precio actual de FR-101: 128000
+
+Como ASESOR:
+PUT /api/productos/FR-101/precio  cuerpo={"precio_cop": 129000}
+  → HTTP 403  {"detail":"No autorizado para su rol."}
+
+Sin sesión:
+PUT /api/productos/FR-101/precio  cuerpo={"precio_cop": 129000}
+  → HTTP 401  {"detail":"Debe iniciar sesión."}
+
+Como GERENCIA:
+PUT /api/productos/FR-101/precio  cuerpo={"precio_cop": 129000}
+  → HTTP 200  {"sku":"FR-101","precio_anterior":128000,"precio_nuevo":129000}
+
+Cartera RFM como ASESOR (solo gerencia la ve):
+GET /api/analitica/rfm
+  → HTTP 403  {"detail":"No autorizado para su rol."}
+
+Fragmento de app/security.py (verificación de rol en la API):
+```python
+def requiere_rol(*roles: str):
+    def _verificar(usuario: dict = Depends(usuario_actual)) -> dict:
+        if usuario["rol"] not in roles:
+            raise HTTPException(status.HTTP_403_FORBIDDEN, "No autorizado para su rol.")
+        return usuario
+    return _verificar
+```
+
+Uso en app/routers/admin.py:
+```python
+@router.put("/productos/{sku}/precio", summary="Cambia el precio de lista (solo gerencia, respeta margen mínimo)")
+def cambiar_precio(sku: str, entrada: PrecioEntrada, request: Request,
+                   usuario: dict = Depends(solo_admin), conn: sqlite3.Connection = Depends(obtener_conexion)):
+    fila = conn.execute(
+        
+```

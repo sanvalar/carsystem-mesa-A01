@@ -1,0 +1,29 @@
+# Control 3 · Validación y consultas parametrizadas
+# Generado el 2026-12-01 23:10 contra una copia de carsystem.db (API local en marcha). Salida real, sin editar.
+
+Solicitud SIN aceptar la Ley 1581:
+POST /api/solicitudes  cuerpo={"nombre": "Cliente Prueba", "tipo_cliente": "Particular", "email": "prueba@example.com", "canal_origen": "WhatsApp", "sku": "FR-102", "cantidad": 1, "acepta_ley_1581": false}
+  → HTTP 422  {"detail":"Debe autorizar el tratamiento de datos personales (Ley 1581 de 2012)."}
+
+Solicitud sin canal de origen:
+POST /api/solicitudes  cuerpo={"nombre": "Cliente Prueba", "tipo_cliente": "Particular", "email": "prueba@example.com", "sku": "FR-102", "cantidad": 1, "acepta_ley_1581": true}
+  → HTTP 422  {"detail":"Datos inválidos.","errores":[{"campo":"canal_origen","mensaje":"Field required"}]}
+
+Inyección SQL en un filtro del catálogo:
+GET /api/catalogo?marca=' OR 1=1 --
+  → HTTP 200  [{"sku":"EL-401","producto":"Batería 12V 60Ah","categoria":"Eléctrico","marca_repuesto":"Voltara","referencia_fabricante":"VT-60-NS","precio_cop":3850
+  → referencias devueltas: 1 de 12. Si la inyección funcionara devolvería las 12; devuelve solo EL-401,
+    que es «varios modelos» y aplica a cualquier marca. El texto se trata como dato, no como SQL.
+
+Inyección SQL en el nombre:
+POST /api/solicitudes  cuerpo={"nombre": "Robert'); DROP TABLE productos;--", "tipo_cliente": "Particular", "email": "prueba@example.com", "canal_origen": "WhatsApp", "sku": "FR-102", "cantidad": 1, "acepta_ley_1581": true}
+  → HTTP 201  {"cotizacion":"Q097","cotizacion_id":97,"cliente_id":"C013","e
+  → productos después del intento: 12
+
+Consultas parametrizadas con ? (app/services/flujo.py):
+```python
+fila = conn.execute("SELECT cliente_id FROM clientes WHERE email = ?", (email,)).fetchone()
+fila = conn.execute("SELECT campana_id FROM codigos_campana WHERE codigo = ?",
+segmento = conn.execute("SELECT segmento FROM clientes WHERE cliente_id = ?", (cliente_id,)).fetchone()[0]
+conn.execute("UPDATE cotizaciones SET codigo = ? WHERE id = ?", (codigo, cot_id))
+```
