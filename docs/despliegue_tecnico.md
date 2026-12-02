@@ -7,8 +7,8 @@
 | Campo | Valor |
 |---|---|
 | Plataforma | Render (plan gratuito) · respaldo: local con un comando |
-| URL del MVP | *(https://…)* |
-| URL de la API (/docs) | *(https://…/docs)* |
+| URL del MVP | https://carsystem-mesa-a01.onrender.com |
+| URL de la API (/docs) | https://carsystem-mesa-a01.onrender.com/docs |
 | Motivo de la elección | Gratuita sin tarjeta, HTTPS automático, claves en variables de la plataforma; ver `docs/despliegue.md` |
 | Disponible hasta | 12 de diciembre de 2026 |
 | Controles activados | HTTPS forzado, claves en variables del servicio, base sin exponer, límite de peticiones, auditoría |
@@ -26,10 +26,10 @@ Para que otros equipos de la misma red lo vean, configure `HOST=0.0.0.0` en `.en
 Sin contenedores: Render ejecuta Python directamente. Toda la configuración está en [`render.yaml`](../render.yaml).
 
 1. Cree una cuenta en **render.com** con **GitHub** (botón *GitHub*) y active la verificación en dos pasos.
-2. **New → Blueprint** → conecte el repositorio `carsystem-mesa-A01` → Render lee `render.yaml`.
+2. **New → Blueprint** → en *Public Git Repository* pegue `https://github.com/sanvalar/carsystem-mesa-A01` (sin dar permisos de GitHub) → Render lee `render.yaml`. Con repositorio público no hay despliegue automático: para actualizar use **Manual Deploy → Deploy latest commit**.
 3. Render pide solo dos valores (marcados `sync: false`): `GEMINI_API_KEY` y `MAKE_WEBHOOK_URL`. Péguelos ahí; nunca en el repositorio.
 4. **Apply / Deploy Blueprint.** Render instala `requirements.txt` y ejecuta `python scripts/cargar_csv.py && python scripts/servir.py`: crea la base desde los 9 CSV, crea los tres usuarios de prueba y levanta la API.
-5. Cuando diga **Live**, abra la URL `https://carsystem-mesa-a01….onrender.com` y compruebe `/api/salud`: debe decir `"gemini":"configurado","make":"configurado"`.
+5. Cuando diga **Live**, abra la URL `https://carsystem-mesa-a01.onrender.com` y compruebe `/api/salud`: debe decir `"gemini":"configurado","make":"configurado"`.
 6. Las contraseñas de prueba (`CLAVE_GERENCIA`, `CLAVE_ASESOR`, `CLAVE_CLIENTE`) las generó Render: se ven en el servicio → **Environment**. Entréguelas solo en el formulario docente.
 
 Qué deja configurado `render.yaml`: `HOST=0.0.0.0`, `FORZAR_HTTPS=true` (redirección y HSTS), `FORWARDED_ALLOW_IPS=*`, `SEGUIMIENTO_MINUTOS=2`, el modelo de Gemini y los secretos generados al azar. La URL pública la toma la app de `RENDER_EXTERNAL_URL` (enlaces de baja y posventa). Render define `PORT`.

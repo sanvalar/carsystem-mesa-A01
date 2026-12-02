@@ -3,8 +3,8 @@ Integrantes:
 - Nombre Apellido · frente
 - Nombre Apellido · frente
 
-URL del MVP:
-URL de la API (/docs):
+URL del MVP: https://carsystem-mesa-a01.onrender.com
+URL de la API (/docs): https://carsystem-mesa-a01.onrender.com/docs
 Repositorio: https://github.com/sanvalar/carsystem-mesa-A01
 
 (Los usuarios de prueba se entregan en el formulario docente, nunca en este archivo.)

@@ -2,8 +2,8 @@
 
 ## Dónde quedó publicado
 - Opción: **Render** (servicio web gratuito con HTTPS), configurado como código en [`render.yaml`](../render.yaml). Respaldo: arranque local con un comando (`iniciar.bat` / `iniciar.sh`).
-- URL del MVP: ___ (https://….onrender.com, se completa al crear el servicio)
-- URL de la API: ___/docs
+- URL del MVP: https://carsystem-mesa-a01.onrender.com
+- URL de la API: https://carsystem-mesa-a01.onrender.com/docs
 - Repositorio: https://github.com/sanvalar/carsystem-mesa-A01
 
 ## Por qué elegimos esta opción
@@ -14,6 +14,16 @@
 - **Python directo, sin contenedores** (fuera de alcance según la guía).
 
 **Limitaciones aceptadas (plan gratuito):** el disco es efímero, así que en cada arranque o despliegue la base se recrea desde los 9 CSV (las pruebas del jurado se pierden al reiniciar, no los datos del caso). El servicio se suspende tras 15 minutos sin tráfico: la primera visita tarda entre 30 y 60 segundos en despertar.
+
+## Verificación del despliegue (1 dic 2026, 23:05)
+| Prueba | Resultado |
+|---|---|
+| `http://` redirige a `https://` | 301 → https |
+| Cabecera HSTS | `max-age=31536000; includeSubDomains` |
+| `/api/salud` | `gemini: configurado`, `make: configurado`, `correo: make` |
+| Catálogo | 12 referencias |
+| Power BI sin token | 401 |
+| `/carsystem.db` y `/.env` desde internet | 404 (no expuestos) |
 
 ## Cómo se entra
 1. **Publicado (principal):** abrir la URL del MVP. Si tarda, esperar a que el servicio despierte.
@@ -45,7 +55,7 @@
 | GitHub | sanvalar |
 | Make | ___ |
 | Google AI Studio (Gemini) | ___ |
-| Plataforma de publicación | ___ |
+| Plataforma de publicación (Render) | sanvalar |
 | Power BI | ___ |
 
 ## Después de la calificación (12 de diciembre de 2026)
