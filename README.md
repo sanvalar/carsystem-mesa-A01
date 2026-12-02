@@ -209,5 +209,3 @@ Hay 51 pruebas: carga de los CSV y contraste 284 frente a 127, catálogo por mar
 ## 10. Fuera de alcance
 
 No incluye contenedores, integración continua, balanceadores, dominio propio, microservicios, reserva de inventario, chatbots, comercio electrónico en plataformas ni video.
-#   c a r s y s t e m - m e s a - A 0 1  
- 
