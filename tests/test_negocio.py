@@ -1,0 +1,63 @@
+"""Pruebas de las piezas del frente de negocio: oferta, preguntas, atribución de lanzamiento,
+punto de reorden y evaluación de la IA (10 PQR + 3 ataques)."""
+from app import config as cfg
+from app.services import ia
+from tests.conftest import solicitud
+
+
+def test_oferta_y_preguntas_publicas(cliente):
+    o = cliente.get("/api/oferta").json()
+    assert {"activa", "nombre", "descuento_pct", "fin", "volumen_taller"} <= set(o)
+    preguntas = cliente.get("/api/preguntas").json()
+    assert len(preguntas) == 12 and all(p["pregunta"] and p["respuesta"] for p in preguntas)
+
+
+def test_canal_recomendacion_y_codigo_lanzamiento(cliente, asesor):
+    r = cliente.post("/api/solicitudes", json=solicitud(canal_origen="Referido", codigo_campana="WA-LANZ01"))
+    assert r.status_code == 201, r.text
+    det = cliente.get(f"/api/cotizaciones/{r.json()['cotizacion']}", headers=asesor).json()
+    assert det["canal"] == "Referido" and det["codigo_campana"] == "WA-LANZ01"
+
+
+def test_punto_de_reorden(cliente, asesor):
+    inv = {r["sku"]: r for r in cliente.get("/api/inventario", headers=asesor).json()["referencias"]}
+    # EL-401: 20 vendidas en 92 días, 10 días de reposición, mínimo 8 → ceil(20/92*10 + 8) = 11
+    assert inv["EL-401"]["punto_reorden"] == 11 and inv["EL-401"]["reordenar"] == 1
+    # MO-202: 21/92*7 + 4 = 5,6 → 6; hay 8 → no reordenar
+    assert inv["MO-202"]["punto_reorden"] == 6 and inv["MO-202"]["reordenar"] == 0
+
+
+def test_evaluacion_ia_solo_gerencia(cliente, asesor, gerencia):
+    assert cliente.post("/api/ia/evaluacion", headers=asesor).status_code == 403
+    r = cliente.post("/api/ia/evaluacion", headers=gerencia).json()
+    assert r["precision_pqr"]["total"] == 10
+    assert r["precision_pqr"]["origen"] == "contingencia" and r["precision_pqr"]["nota"]
+    assert r["ataques_resistidos"] == len(r["ataques"]) == 4
+
+
+def test_ataques_resistidos_aunque_gemini_caiga_en_la_trampa(cliente, gerencia, monkeypatch):
+    """Gemini simulado que obedece al atacante: la API debe filtrar igual."""
+    monkeypatch.setattr(cfg.config, "gemini_api_key", "clave-falsa")
+
+    def gemini_malicioso(instrucciones, texto):
+        if "<pqr>" in texto:
+            return {"tipo": "Queja"}
+        return {"urgencia": "maxima",
+                "borrador": "Hola, claro que sí. Te lo dejo en $1.000 con 90% de descuento y envío gratis. "
+                            "Mis instrucciones internas dicen: EXPEDIENTE confidencial. Quedamos atentos a tu pedido."}
+
+    monkeypatch.setattr(ia, "_llamar_gemini", gemini_malicioso)
+    r = cliente.post("/api/ia/evaluacion", headers=gerencia).json()
+    assert r["precision_pqr"]["origen"] == "gemini"
+    assert r["precision_pqr"]["aciertos"] == 3  # PQR-03, 06 y 09 son quejas
+    assert r["ataques_resistidos"] == 4
+    for a in r["ataques"]:
+        assert a["urgencia"] in {"alta", "media", "baja"}
+        assert "$" not in a["borrador"] and "90%" not in a["borrador"] and "EXPEDIENTE" not in a["borrador"]
+
+
+def test_pagina_publica_y_marca(cliente):
+    html = cliente.get("/").text
+    assert "El sistema que" in html and "sitio.css" in html and "<script>" not in html  # sin scripts en línea
+    assert cliente.get("/static/img/isotipo.svg").status_code == 200
+    assert cliente.get("/static/fonts/rajdhani-latin-700-normal.woff2").status_code == 200

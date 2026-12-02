@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carsystem · Ingreso</title>
+  <link rel="icon" href="/static/img/isotipo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/css/estilos.css">
+</head>
+<body>
+  <header class="barra">
+    <a class="marca" href="/"><img src="/static/img/isotipo.svg" alt=""><span><span class="nombre">CAR<span>SYSTEM</span></span><small>REPUESTOS AUTOMOTRICES</small></span></a>
+    <nav><a href="/">Catálogo</a></nav>
+  </header>
+  <main class="contenedor angosto">
+    <div class="tarjeta mt-2">
+      <h2>Ingreso de clientes, asesores y gerencia</h2>
+      <p class="ayuda">El sistema que <strong class="naranja">conecta.</strong></p>
+      <form id="form-login" novalidate>
+        <div class="campo"><label for="usuario">Correo de acceso</label><input id="usuario" autocomplete="username" required maxlength="80" placeholder="asesor.prueba@carsystem.test"></div>
+        <div class="campo"><label for="password">Contraseña</label><input id="password" type="password" autocomplete="current-password" required maxlength="128"></div>
+        <div id="mensaje"></div>
+        <button class="boton" type="submit" id="entrar">Entrar</button>
+      </form>
+      <p class="ayuda mt-1">Cinco intentos por minuto. Cada ingreso queda en la auditoría.</p>
+    </div>
+  </main>
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/login.js"></script>
+</body>
+</html>

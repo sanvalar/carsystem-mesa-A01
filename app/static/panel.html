@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carsystem · Panel</title>
+  <link rel="icon" href="/static/img/isotipo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/css/estilos.css">
+</head>
+<body>
+  <header class="barra">
+    <a class="marca" href="/"><img src="/static/img/isotipo.svg" alt=""><span><span class="nombre">CAR<span>SYSTEM</span></span><small>REPUESTOS AUTOMOTRICES</small></span><span class="sufijo">· Panel</span></a>
+    <nav>
+      <a href="/" target="_blank" rel="noopener">Catálogo público</a>
+      <a href="/docs" target="_blank" rel="noopener">API /docs</a>
+      <span class="usuario" id="quien"></span>
+      <button class="enlace" id="salir" type="button">Salir</button>
+    </nav>
+  </header>
+
+  <main class="contenedor">
+    <div class="pestanas" role="tablist">
+      <button data-p="bandeja" class="activa" role="tab">Bandeja <span id="n-bandeja" class="contador oculto"></span></button>
+      <button data-p="cotizaciones" role="tab">Cotizaciones abiertas</button>
+      <button data-p="tablero" role="tab">Tablero</button>
+      <button data-p="clientes" role="tab">Clientes</button>
+      <button data-p="inventario" role="tab">Inventario</button>
+      <button data-p="gerencia" role="tab" class="solo-admin oculto">Gerencia</button>
+    </div>
+
+    <!-- Bandeja del asesor -->
+    <section id="p-bandeja">
+      <p class="ayuda">Solicitudes sin existencias suficientes. La IA sugiere urgencia y borrador; usted revisa y confirma. El bloque de precio lo agrega la API.</p>
+      <div id="bandeja"></div>
+    </section>
+
+    <!-- Cotizaciones abiertas y cierre -->
+    <section id="p-cotizaciones" class="oculto">
+      <p class="ayuda">Cotizaciones enviadas pendientes de cierre. El motivo es obligatorio; al ganar se descuentan existencias.</p>
+      <div class="tarjeta tabla-scroll"><table id="t-cotizaciones"></table></div>
+      <h3 class="seccion">Cerradas recientemente</h3>
+      <div class="tarjeta tabla-scroll"><table id="t-cerradas"></table></div>
+    </section>
+
+    <!-- Tablero -->
+    <section id="p-tablero" class="oculto">
+      <div class="meta-linea"><span>Se actualiza cada 15 s.</span><span id="tb-hora"></span></div>
+      <div id="tablero"></div>
+    </section>
+
+    <!-- Clientes -->
+    <section id="p-clientes" class="oculto">
+      <div class="fila"><div class="campo"><label for="c-buscar">Buscar cliente</label><input id="c-buscar" maxlength="60" placeholder="Nombre o código (C001)"></div></div>
+      <div class="dos-col">
+        <div class="tarjeta tabla-scroll"><table id="t-clientes"></table></div>
+        <div class="tarjeta" id="historial"><p class="ayuda">Seleccione un cliente para ver su historial.</p></div>
+      </div>
+    </section>
+
+    <!-- Inventario -->
+    <section id="p-inventario" class="oculto">
+      <div id="inv-totales"></div>
+      <div class="tarjeta tabla-scroll"><table id="t-inventario"></table></div>
+    </section>
+
+    <!-- Gerencia -->
+    <section id="p-gerencia" class="oculto">
+      <div class="dos-col">
+        <div class="tarjeta"><h3>Precios de lista</h3><p class="ayuda">Solo gerencia. El precio no puede quedar bajo el piso de margen.</p><div id="g-precios"></div></div>
+        <div class="tarjeta"><h3>Parámetros y metas</h3><div id="g-parametros"></div></div>
+      </div>
+      <div class="dos-col seccion">
+        <div class="tarjeta"><h3>Entrada de mercancía</h3><div id="g-entrada"></div></div>
+        <div class="tarjeta"><h3>Usuarios</h3><div id="g-usuarios"></div></div>
+      </div>
+      <div class="tarjeta seccion"><h3>Campañas: ROAS, costo por venta y escenario −20 %</h3><div id="g-campanas"></div></div>
+      <div class="tarjeta seccion"><h3>Cartera RFM</h3><div id="g-rfm"></div></div>
+      <div class="tarjeta seccion"><h3>Evaluación de la IA: precisión sobre los 10 PQR y 3 ataques</h3><div id="g-ia"></div></div>
+      <div class="dos-col seccion">
+        <div class="tarjeta"><h3>Respaldo de la base</h3><div id="g-respaldo"></div></div>
+        <div class="tarjeta"><h3>Notificaciones (correo y Make)</h3><div id="g-notif" class="tabla-scroll"></div></div>
+      </div>
+      <div class="tarjeta seccion"><h3>Auditoría</h3><div id="g-auditoria" class="tabla-scroll"></div></div>
+    </section>
+  </main>
+
+  <div id="velo" class="velo oculto" role="dialog" aria-modal="true">
+    <div class="modal" id="modal"></div>
+  </div>
+
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/panel.js"></script>
+</body>
+</html>

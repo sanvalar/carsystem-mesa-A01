@@ -1,0 +1,10 @@
+Mesa: carsystem-mesa-b05
+Integrantes:
+- Nombre Apellido · frente
+- Nombre Apellido · frente
+
+URL del MVP:
+URL de la API (/docs):
+Repositorio:
+
+(Los usuarios de prueba se entregan en el formulario docente, nunca en este archivo.)

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carsystem · Mis cotizaciones</title>
+  <link rel="icon" href="/static/img/isotipo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/css/estilos.css">
+</head>
+<body>
+  <header class="barra">
+    <a class="marca" href="/"><img src="/static/img/isotipo.svg" alt=""><span><span class="nombre">CAR<span>SYSTEM</span></span><small>REPUESTOS AUTOMOTRICES</small></span><span class="sufijo">· Mis cotizaciones</span></a>
+    <nav>
+      <a href="/">Cotizar otro repuesto</a>
+      <span class="usuario" id="quien"></span>
+      <button class="enlace" id="salir" type="button">Salir</button>
+    </nav>
+  </header>
+  <main class="contenedor">
+    <div id="saludo"></div>
+    <div class="tarjeta tabla-scroll"><table id="t-cotizaciones"></table></div>
+    <div class="tarjeta seccion">
+      <h3>Mis datos y autorizaciones (Ley 1581 de 2012)</h3>
+      <div id="datos"></div>
+    </div>
+  </main>
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/cliente.js"></script>
+</body>
+</html>

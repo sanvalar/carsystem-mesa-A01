@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carsystem | Repuestos automotrices · El sistema que conecta</title>
+  <meta name="description" content="Repuestos automotrices con precio y disponibilidad al instante. Cotiza en segundos.">
+  <link rel="icon" href="/static/img/isotipo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/css/sitio.css">
+</head>
+<body>
+  <div class="top"><div class="wrap"><span>Especialistas en repuestos para vehículos</span><span>Atención ágil · Cotiza sin complicaciones</span></div></div>
+
+  <header class="sitio">
+    <div class="wrap nav">
+      <a class="brand" href="#inicio" aria-label="Carsystem, inicio">
+        <img src="/static/img/isotipo.svg" alt="">
+        <span><span class="nombre">CAR<span>SYSTEM</span></span><small>REPUESTOS AUTOMOTRICES</small></span>
+      </a>
+      <nav class="links" aria-label="Principal">
+        <a href="#inicio">Inicio</a><a href="#catalogo">Catálogo</a><a href="#preguntas">Preguntas</a><a href="#nosotros">Nosotros</a><a href="#contacto">Contacto</a>
+      </nav>
+      <button class="btn orange js-abrir" type="button">Cotizar ahora ↗</button>
+    </div>
+  </header>
+
+  <div id="oferta" class="oferta oculto" role="status"></div>
+
+  <section class="hero" id="inicio">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="kicker">TU VEHÍCULO, EN BUENAS MANOS</div>
+        <h1>El repuesto correcto.<br><span>Sin perder tiempo.</span></h1>
+        <p>Encuentra repuestos para tu vehículo con información clara de precio y disponibilidad. Si tenemos existencias, recibes tu cotización al instante y por correo; si no, un asesor te responde con el plazo de entrega.</p>
+        <div class="hero-actions">
+          <a class="btn orange" href="#catalogo">Explorar catálogo →</a>
+          <button class="btn ghost js-abrir" type="button">Solicitar cotización</button>
+        </div>
+        <div class="datos-vivos" aria-live="polite">
+          <div><b id="d-referencias">—</b><small>referencias</small></div>
+          <div><b id="d-unidades">—</b><small>unidades disponibles hoy</small></div>
+          <div><b>Segundos</b><small>para cotizar con existencias</small></div>
+        </div>
+      </div>
+      <div class="hero-art">
+        <img src="/static/img/isotipo.svg" alt="Isotipo Carsystem">
+        <div class="tagline">El sistema que <span>conecta.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="trust">
+    <div class="wrap trust-grid">
+      <div><span class="ico">⚙️</span><span><b>Catálogo especializado</b><small>Por marca, línea y año</small></span></div>
+      <div><span class="ico">⚡</span><span><b>Respuesta ágil</b><small>Precio y vigencia al instante</small></span></div>
+      <div><span class="ico">🤝</span><span><b>Atención cercana</b><small>Un asesor revisa lo que falte</small></span></div>
+      <div><span class="ico">✓</span><span><b>Información clara</b><small>Existencias reales, sin sorpresas</small></span></div>
+    </div>
+  </section>
+
+  <section class="section" id="catalogo">
+    <div class="wrap">
+      <div class="head">
+        <div><div class="kicker">ENCUENTRA LO QUE BUSCAS</div><h2>Catálogo de repuestos</h2></div>
+        <p>Busca por referencia o filtra por la marca, línea y año de tu vehículo. Consulta la disponibilidad y solicita tu cotización en pocos pasos.</p>
+      </div>
+      <div class="search" role="search">
+        <input id="q" class="q" placeholder="¿Qué repuesto necesitas? (ej. filtro, FR-101)" maxlength="60" aria-label="Buscar repuesto">
+        <select id="brand" aria-label="Marca del vehículo"><option value="">Todas las marcas</option></select>
+        <select id="line" aria-label="Línea" disabled><option value="">Todas las líneas</option></select>
+        <input id="anio" type="number" min="1980" max="2030" placeholder="Año" aria-label="Año del vehículo">
+        <button id="buscar" class="btn dark" type="button">Buscar</button>
+      </div>
+      <p id="resumen" class="resumen" aria-live="polite"></p>
+      <div class="grid" id="products"></div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap">
+      <div><h2>¿Dudas con la compatibilidad?</h2><p>Cuéntanos tu vehículo y lo que necesitas. Un asesor confirma la referencia correcta.</p></div>
+      <button class="btn light js-abrir" type="button">Solicitar ayuda →</button>
+    </div>
+  </section>
+
+  <section class="section alt" id="preguntas">
+    <div class="wrap">
+      <div class="head">
+        <div><div class="kicker">RESOLVEMOS TUS DUDAS</div><h2>Preguntas frecuentes</h2></div>
+        <p>Compatibilidad, garantía y tiempos de reposición de cada referencia, tomados de nuestra base de conocimiento.</p>
+      </div>
+      <div class="faq" id="faq"></div>
+    </div>
+  </section>
+
+  <section class="section" id="nosotros">
+    <div class="wrap about">
+      <div class="about-art"><img src="/static/img/isotipo.svg" alt=""></div>
+      <div>
+        <div class="kicker">SOMOS CARSYSTEM</div>
+        <h2>Conexión, confianza y solución integral en repuestos automotrices.</h2>
+        <p>Somos una empresa especializada en la venta de repuestos automotrices que conecta calidad, disponibilidad y servicio eficiente para mantener cada vehículo en movimiento.</p>
+        <div class="pilares">
+          <div><b>Misión</b><p>Suministrar repuestos automotrices de alta calidad, con un servicio ágil, confiable y especializado.</p></div>
+          <div><b>Visión</b><p>Ser la empresa líder en repuestos automotrices de la región, reconocida por su innovación, respaldo y cercanía.</p></div>
+          <div><b>Tono</b><p>Profesional y cercano, claro y directo, técnico pero comprensible.</p></div>
+        </div>
+        <div class="valores"><span>Confiabilidad</span><span>Calidad</span><span>Eficiencia</span><span>Durabilidad</span><span>Innovación</span><span>Profesionalismo</span></div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contacto">
+    <div class="wrap">
+      <div class="cols">
+        <div>
+          <a class="brand" href="#inicio"><img src="/static/img/isotipo.svg" alt=""><span><span class="nombre">CAR<span>SYSTEM</span></span><small>REPUESTOS AUTOMOTRICES</small></span></a>
+          <p>Tu aliado para encontrar repuestos y mantener tu vehículo en movimiento.</p>
+          <div class="tag">El sistema que <span>conecta.</span></div>
+        </div>
+        <div><h3>Contacto</h3><ul><li>Guayabal, Medellín</li><li>WhatsApp, teléfono, correo y mostrador</li><li><button class="btn orange small js-abrir" type="button">Cotizar ahora</button></li></ul></div>
+        <div><h3>Enlaces</h3><ul><li><a href="#catalogo">Catálogo</a></li><li><a href="#preguntas">Preguntas frecuentes</a></li><li><a href="/login">Ingreso asesores</a></li><li><a href="/docs">API</a></li></ul></div>
+      </div>
+      <div class="legal"><span>© <span id="year"></span> Carsystem · Repuestos automotrices</span><span>Tratamiento de datos conforme a la Ley 1581 de 2012</span></div>
+    </div>
+  </footer>
+
+  <div class="modal oculto" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-titulo">
+    <div class="box">
+      <div class="cab">
+        <h2 id="m-titulo">Solicita tu cotización</h2>
+        <button class="cerrar" id="m-cerrar" type="button" aria-label="Cerrar">✕</button>
+      </div>
+      <p class="sub">Déjanos tus datos y el repuesto que necesitas. Con existencias, el precio llega en segundos.</p>
+      <form id="form" novalidate>
+        <div class="formgrid">
+          <div><label for="f-nombre">Nombre completo *</label><input id="f-nombre" required maxlength="120" autocomplete="name"></div>
+          <div><label for="f-email">Correo electrónico *</label><input id="f-email" type="email" required maxlength="120" autocomplete="email"></div>
+          <div><label for="f-telefono">Teléfono / WhatsApp *</label><input id="f-telefono" required maxlength="30" autocomplete="tel"></div>
+          <div><label for="f-tipo">Tipo de cliente *</label>
+            <select id="f-tipo" required>
+              <option value="">Seleccione…</option>
+              <option value="Particular">Persona natural</option>
+              <option value="Taller">Taller o empresa</option>
+            </select></div>
+          <div class="wide"><label for="f-ref">Repuesto o referencia *</label><select id="f-ref" required><option value="">Seleccione el repuesto…</option></select></div>
+          <div><label for="f-cantidad">Cantidad *</label><input id="f-cantidad" type="number" min="1" max="50" value="1" required></div>
+          <div><label for="f-canal">¿Cómo nos encontraste? *</label>
+            <select id="f-canal" required>
+              <option value="">Canal de origen</option>
+              <option value="WhatsApp">WhatsApp</option>
+              <option value="Instagram">Instagram</option>
+              <option value="Facebook">Facebook</option>
+              <option value="Google">Google</option>
+              <option value="Referido">Recomendación</option>
+              <option value="Mostrador">Visita al local</option>
+              <option value="Teléfono">Llamada</option>
+              <option value="Correo">Correo</option>
+              <option value="Otro">Otro</option>
+            </select></div>
+          <div class="wide"><label for="f-vehiculo">Vehículo, línea y año</label><input id="f-vehiculo" maxlength="120" placeholder="Ej. Chevrolet Sail 2015"></div>
+          <div class="wide"><label for="f-detalle">Detalles adicionales</label><textarea id="f-detalle" maxlength="500" placeholder="¿Para cuándo lo necesitas?"></textarea></div>
+        </div>
+        <label class="consent"><input type="checkbox" id="f-ley" required>
+          <span>* Autorizo a Carsystem el tratamiento de mis datos personales para atender esta cotización, conforme a la Ley 1581 de 2012 y su política de tratamiento. Puedo conocer, actualizar, rectificar y suprimir mis datos.</span></label>
+        <label class="consent"><input type="checkbox" id="f-seguimiento">
+          <span>(Opcional) Acepto recibir como máximo dos mensajes de seguimiento sobre esta cotización y su posventa. Puedo darme de baja cuando quiera.</span></label>
+        <div id="notice"></div>
+        <button class="btn orange full" id="f-enviar" type="submit">Enviar solicitud →</button>
+      </form>
+      <div id="resultado" class="resultado oculto" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/index.js"></script>
+</body>
+</html>
