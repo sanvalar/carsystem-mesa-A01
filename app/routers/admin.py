@@ -12,7 +12,7 @@ from app.schemas import (AjusteInventario, CodigoCampanaEntrada, EntradaInventar
                          PrecioEntrada, UsuarioCambio, UsuarioEntrada)
 from app.security import auditar, crear_hash, ip_cliente, solo_admin, validar_politica_password
 from app.services import indicadores, respaldo
-from app.services.notificaciones import enviar_make
+from app.services.notificaciones import enviar_make, formatear_cop
 from app.services.precios import validar_nuevo_precio
 
 router = APIRouter(prefix="/api", tags=["Gerencia (gerencia)"], dependencies=[Depends(solo_admin)])
@@ -278,9 +278,17 @@ def alerta_roas(request: Request, usuario: dict = Depends(solo_admin), conn: sql
     umbral = obtener_parametros(conn).get("roas_umbral")
     enviado = False
     if bajas:
-        enviado = enviar_make(conn, "alerta_roas", {"umbral": umbral, "campanas": [
-            {"campana_id": c["campana_id"], "nombre": c["nombre"], "roas": c["roas"],
-             "inversion_cop": c["inversion_cop"]} for c in bajas]})
+        # asunto y mensaje ya redactados: en Make la ruta solo arrastra campos, como en las demás
+        lineas = [f"- {c['campana_id']} · {c['nombre']}: ROAS {c['roas']} (inversión {formatear_cop(c['inversion_cop'])})"
+                  for c in bajas]
+        mensaje = (f"Hola equipo de Marketing,\n\n{len(bajas)} campaña(s) tienen el ROAS por debajo del umbral de {umbral}:\n"
+                   + "\n".join(lineas)
+                   + "\n\nRevisen la inversión o el mensaje de estas campañas. Detalle en el panel de Gerencia → Campañas.\nCarsystem")
+        enviado = enviar_make(conn, "alerta_roas", {
+            "umbral": umbral, "asunto": f"Carsystem · Alerta de ROAS: {len(bajas)} campaña(s) bajo el umbral",
+            "mensaje": mensaje, "campanas": [
+                {"campana_id": c["campana_id"], "nombre": c["nombre"], "roas": c["roas"],
+                 "inversion_cop": c["inversion_cop"]} for c in bajas]})
     auditar(conn, "alerta_roas", usuario, "campanas", None, {"campanas": [c["campana_id"] for c in bajas],
                                                               "enviado_make": enviado}, ip_cliente(request))
     conn.commit()

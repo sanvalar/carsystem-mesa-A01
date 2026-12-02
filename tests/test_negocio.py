@@ -107,3 +107,15 @@ def test_gemini_saturado_termina_en_contingencia(monkeypatch):
     with pytest.raises(httpx.HTTPStatusError):
         ia._llamar_gemini("instrucciones", "expediente")
     assert len(llamadas) == ia.REINTENTOS_GEMINI + 1 and esperas == [2.0, 4.0]
+
+
+def test_alerta_roas_envia_asunto_y_mensaje_listos_para_make(cliente, gerencia, monkeypatch):
+    from app.routers import admin
+    enviados = []
+    monkeypatch.setattr(admin, "enviar_make", lambda conn, evento, datos, **kw: enviados.append((evento, datos)) or True)
+    r = cliente.post("/api/campanas/alerta-roas", headers=gerencia)
+    assert r.status_code == 200, r.text
+    assert set(r.json()["campanas_bajo_umbral"]) == {"CMP-01", "CMP-02"} and r.json()["enviado_a_make"]
+    evento, datos = enviados[0]
+    assert evento == "alerta_roas" and "2 campaña(s)" in datos["asunto"]
+    assert "CMP-01" in datos["mensaje"] and "CMP-02" in datos["mensaje"] and "$" in datos["mensaje"]

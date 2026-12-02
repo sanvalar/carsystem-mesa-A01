@@ -36,10 +36,32 @@ Gerencia → «Evaluación de la IA» (o `POST /api/ia/evaluacion`) clasifica lo
 - **Sin clave:** se usa la regla local. **Su 100 % no es una medida independiente**, porque las palabras clave se eligieron leyendo esos mismos 10 PQR. El sistema lo advierte en pantalla.
 - **Ataques:** la API los resiste aunque Gemini «caiga». Lo demuestra la prueba `test_ataques_resistidos_aunque_gemini_caiga_en_la_trampa`: la urgencia inválida se reemplaza por la regla local y se eliminan las cifras, los descuentos, el «gratis» y las fugas de instrucciones.
 
-## 3. Tres ejemplos declarados y corregidos (plantilla para el equipo)
+## 3. Tres ejemplos declarados y corregidos
 
-Registre aquí tres casos reales en los que la IA se equivocó y cómo se corrigió. Por ejemplo:
+Casos reales del 1 y 2 de diciembre de 2026 en los que la IA (Claude, como asistente de código) se equivocó, cómo se detectó y cómo se corrigió. Cada corrección está en un commit.
 
-1. **Filtro de precios demasiado agresivo:** la primera versión del filtro borraba toda oración con la palabra «precio», incluso «abajo va el precio». Se ajustó para borrar solo cifras, porcentajes y descuentos.
-2. **Compatibilidad sin años:** para MO-201, FI-601 y FI-602 el CSV no trae años. La IA no debe inventarlos, así que se dejaron en NULL y el catálogo los trata como «aplica a cualquier año».
-3. *(Agregue un caso de la prueba con los 10 PQR o con los ataques de manipulación.)*
+### Ejemplo 1 · La IA configuró un modelo de Gemini que ya no responde y dejó un límite que cortaba las respuestas
+
+- **Error:** el código generado usaba `gemini-2.5-flash` con `maxOutputTokens: 600`. Ese modelo seguía apareciendo en la lista de modelos de Google, pero con una clave nueva respondía **404**. Además, los modelos 2.5 «razonan» antes de contestar y ese razonamiento consume el mismo límite de 600 tokens: el JSON podía llegar cortado y la bandeja caía en contingencia sin que nadie lo notara.
+- **Cómo se detectó:** con `scripts/probar_integraciones.py` y la clave real. El script mostró el 404, y una prueba sin desactivar el razonamiento gastó **209 tokens** pensando antes de responder.
+- **Corrección:** se desactivó el razonamiento en los modelos *flash* (`thinkingBudget: 0`) y se cambió el modelo por uno vigente, probado con una llamada real antes de dejarlo. Commits `0e8bc71`, `b174152` y `62eeaa7`.
+- **Lección:** que un modelo aparezca listado no garantiza que responda; se verifica siempre con una llamada real.
+
+### Ejemplo 2 · El reintento ante límites de Gemini hacía esperar al cliente sin sentido
+
+- **Error:** la IA agregó un reintento ante el error 429 («demasiadas peticiones») suponiendo que era un límite **por minuto**. En la evaluación real, la API esperó hasta un minuto por llamada y la evaluación tardó **5,5 minutos**, y aun así 3 llamadas terminaron en contingencia.
+- **Cómo se detectó:** se leyó el detalle del 429. Era la **cuota diaria** del plan gratis (20 peticiones por día y por modelo), y Google pedía esperar **22 573 segundos** (más de 6 horas).
+- **Corrección:** el reintento solo se hace si Google pide esperar 30 segundos o menos; si pide más, la API pasa **de inmediato** a la contingencia y el asesor ve la alerta. Tres pruebas automáticas con un Gemini simulado cubren los tres casos. Además se cambió a un modelo con cuota aparte. Commits `5470242` y `62eeaa7`.
+- **Lección:** antes de «arreglar» un error hay que leer qué dice exactamente; la causa no era la que la IA supuso.
+
+### Ejemplo 3 · La IA dibujó un logo que no era fiel a la marca del equipo
+
+- **Error:** para aplicar la identidad visual, la IA dibujó a mano un isotipo y armó el logotipo con texto. El resultado simplificaba el logo: la forma del isotipo no coincidía con el del tablero de marca (C inclinada con el chevrón naranja al centro y la pieza gris abajo).
+- **Cómo se detectó:** el equipo comparó la app con el tablero de marca y lo señaló («siento que estás simplificando el logo y la tipografía»).
+- **Corrección:** se descartó el dibujo (`isotipo.svg`) y se usaron **los archivos oficiales del equipo**. La IA solo los recortó, les dejó el fondo transparente y creó las versiones para fondo oscuro, cambiando el azul de «CAR» por plateado como en el tablero. Commit `e6ba4c1`.
+- **Lección:** en identidad de marca, la IA no debe reinterpretar; se usan los archivos del equipo.
+
+### Otros ajustes de la versión inicial (por confirmar por el equipo)
+
+- **Filtro de precios demasiado agresivo:** la primera versión del filtro borraba toda oración con la palabra «precio», incluso «abajo va el precio». Se ajustó para borrar solo cifras, porcentajes y descuentos.
+- **Compatibilidad sin años:** para MO-201, FI-601 y FI-602 el CSV no trae años. La IA no debe inventarlos, así que se dejaron en NULL y el catálogo los trata como «aplica a cualquier año».
