@@ -10,11 +10,13 @@ El reto permite usar IA, incluido el código, siempre que se declare y se docume
 | Código de la API (`app/`) | Claude | Generó routers, servicios, reglas de precio, seguridad e integraciones | Revisión de reglas de negocio con E-Commerce (márgenes, oferta, umbrales) |
 | `db/schema.sql` y `app/carga.py` | Claude | Generó el esquema y el cargador. **La tabla de compatibilidades fue interpretada por la IA** a partir del texto de `productos.csv` | Contrastar cada fila con el CSV original |
 | Interfaz (`app/static/`) | Claude | HTML, CSS y JS de las pantallas | El frente de Contenidos ajusta la guía de estilo y los textos |
-| Pruebas (`tests/`) | Claude | 51 pruebas automáticas | Agregar los casos del frente de negocio |
+| Pruebas (`tests/`) | Claude | 57 pruebas automáticas | Agregar los casos del frente de negocio |
 | Documentación (`README.md`, `docs/`) | Claude | Redacción inicial | Completar `despliegue.md` y `negocio.md` |
 | Instrucciones de Gemini (`prompts_ia` v1, v2, v3 con ocho casos y `clasificacion_pqr` v1) | Claude | Redacción inicial | Contenidos ajusta los casos y mide la precisión con los 10 PQR |
 | Adaptación de la página web del equipo | Claude | Pasó el HTML del equipo a archivos CSS/JS sin código en línea, lo conectó a la API y aplicó la guía de marca | El diseño original, la guía de marca y el tablero son del equipo |
 | Logo en la interfaz (`app/static/img/`) | Claude | Recortó los archivos oficiales del equipo, les dejó el fondo transparente y creó las versiones para fondo oscuro (cambia el azul de «CAR» por plateado). Antes había dibujado un isotipo aproximado, que se descartó por no ser fiel | El diseño del logo es del equipo; revisar que las versiones claras respeten el tablero |
+| Kit de apoyo del frente de negocio (`docs/kit_negocio_canva.md`) e informe `docs/negocio.md` | Claude | Redactó textos de las piezas, contenido de los diagramas (con cifras de los CSV), guía de estilo tomada de la app y propuestas de recomendación | Cada integrante revisa los textos, diseña sus piezas a mano en Canva o Figma y firma su recomendación |
+| Fotos de las referencias del catálogo (`app/static/img/productos/`) | (por declarar por el equipo) | El equipo debe indicar si las fotos se hicieron con IA o vienen de un banco con licencia libre | Indicar origen y licencia |
 
 **Lo que no hizo la IA:** las piezas gráficas, los diagramas y las plantillas del frente de negocio (Canva o Figma, sin imágenes generadas). Los datos son exclusivamente los CSV del caso.
 

@@ -29,6 +29,7 @@ Gemini (`gemini-3.1-flash-lite` en producción) clasificó los 10 PQR del caso c
 
 - **Concepto:** Carsystem estrena página web para cotizar en línea. **Mensaje:** «El repuesto correcto. Sin perder tiempo.»
 - **Código de campaña:** `WA-LANZ01`. Todo enlace de las piezas debe ir a `carsystem-mesa-a01.onrender.com/?c=WA-LANZ01` para medir el lanzamiento.
+- **Textos listos de las tres piezas y correcciones:** [`docs/kit_negocio_canva.md`](kit_negocio_canva.md) (apoyo de IA declarado; el diseño lo hace el equipo).
 - **Publicación (enlace de Canva):** _pendiente_
 - **Historia (enlace de Canva):** _pendiente_
 - **Correo (enlace de Canva):** _pendiente_
