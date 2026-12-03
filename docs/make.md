@@ -16,9 +16,11 @@ La API envía un `POST` JSON a `MAKE_WEBHOOK_URL` con el campo `evento`. En Make
 
 **Prueba realizada (1 dic 2026):** solicitud con existencias → cotización enviada por Make en 2 s; recordatorio con `SEGUIMIENTO_MINUTOS=2` enviado 2 min después; las cuatro notificaciones quedaron en estado `enviado`. Capturas: [escenario activo](../capturas/make-escenario-activo.png) · [historial de envíos](../capturas/make-historial-envios.png). Comprobación rápida: `python scripts/probar_integraciones.py`.
 
-**Prueba de las rutas nuevas (2 dic 2026, 18:17):** venta ganada → posventa enviada al minuto (`POSVENTA_MINUTOS=1` en la prueba) y el recordatorio de esa cotización se canceló solo («Cotización ganada»); Gerencia → alerta de ROAS con CMP-01 (0,09) y CMP-02 (1,81) bajo el umbral de 2,0. Las cinco notificaciones a Make quedaron en estado `enviado`.
+**Prueba de las rutas nuevas (2 dic 2026, 18:17):** venta ganada → posventa enviada al minuto (`POSVENTA_MINUTOS=1` en la prueba) y el recordatorio de esa cotización se canceló solo («Cotización ganada»); Gerencia → alerta de ROAS con CMP-01 (0,09) y CMP-02 (1,81) bajo el umbral que había entonces (2,0). Las cinco notificaciones a Make quedaron en estado `enviado`.
 
 **Error encontrado y corregido:** en esa prueba la posventa llegó a Make pero no se envió el correo (1 operación en el History): el filtro de la ruta decía `postventa` y la API envía `posventa`. Se corrigió el filtro y se volvió a probar a las 18:34. Lección: el valor del filtro debe copiarse exacto de esta tabla de eventos.
+
+**Umbral y costo máximo (desde el 2 dic 2026):** la alerta usa el ROAS de equilibrio **3,1** (1 ÷ margen bruto de 32,4 %), no 2,0, y el mensaje compara el costo por venta con el **costo máximo de $202.000** (utilidad bruta promedio por venta). Ambos valores se cambian en Gerencia → Parámetros (`roas_umbral`, `costo_maximo_venta`).
 
 **Contingencia:** si la URL no está configurada o Make no responde en `MAKE_TIMEOUT_SEG`, la API registra `fallido` o `contingencia` en `notificaciones`, el flujo continúa y el asesor lo ve en Gerencia → Notificaciones.
 

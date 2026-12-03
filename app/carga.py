@@ -62,7 +62,10 @@ PARAMETROS_INICIALES = [
     ("oferta_pct", "0.05", "numero", "Descuento de la oferta de inauguración (0 = desactivada)."),
     ("oferta_inicio", "2026-12-01", "fecha", "Primer día de la oferta."),
     ("oferta_fin", "2026-12-12", "fecha", "Último día de la oferta (también limita la vigencia)."),
-    ("roas_umbral", "2.0", "numero", "ROAS mínimo; por debajo se alerta a Make."),
+    # Frente de Marketing (datos jul–sep 2026): margen bruto 32,4 % → ROAS de equilibrio = 1 ÷ 0,324 ≈ 3,1;
+    # utilidad bruta promedio por venta ≈ $202.000 → pagar más que eso por una venta es perder dinero.
+    ("roas_umbral", "3.1", "numero", "ROAS de equilibrio (1 ÷ margen bruto de 32,4 %); por debajo se alerta a Make."),
+    ("costo_maximo_venta", "202000", "numero", "Costo máximo por venta = utilidad bruta promedio por venta (jul–sep 2026)."),
     # Metas del tablero (línea base → meta)
     ("meta_mediana_horas", "1", "numero", "Meta de mediana de tiempo de respuesta (línea base 4 h)."),
     ("meta_respuestas_automaticas_pct", "60", "numero", "Meta de % de respuestas automáticas (línea base 0 %)."),

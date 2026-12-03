@@ -119,3 +119,14 @@ def test_alerta_roas_envia_asunto_y_mensaje_listos_para_make(cliente, gerencia, 
     evento, datos = enviados[0]
     assert evento == "alerta_roas" and "2 campaña(s)" in datos["asunto"]
     assert "CMP-01" in datos["mensaje"] and "CMP-02" in datos["mensaje"] and "$" in datos["mensaje"]
+
+
+def test_umbral_roas_de_equilibrio_y_costo_maximo_por_venta(cliente, gerencia):
+    """Marketing: ROAS de equilibrio = 1 ÷ margen bruto (32,4 %) ≈ 3,1; costo máximo por venta ≈ utilidad bruta por venta."""
+    p = {x["clave"]: x["valor"] for x in cliente.get("/api/parametros", headers=gerencia).json()}
+    assert float(p["roas_umbral"]) == 3.1 and float(p["costo_maximo_venta"]) == 202000
+    camp = {c["campana_id"]: c for c in cliente.get("/api/analitica/campanas", headers=gerencia).json()}
+    assert camp["CMP-01"]["costo_por_venta_cop"] == 650000 and camp["CMP-01"]["sobre_costo_maximo"]
+    assert camp["CMP-02"]["costo_por_venta_cop"] == 425000 and camp["CMP-02"]["sobre_costo_maximo"]
+    assert not camp["CMP-02"]["escenario_menos_20"]["dentro_costo_maximo"]  # ni con 20 % menos de inversión
+    assert camp["CMP-03"]["costo_por_venta_cop"] is None  # orgánica: sin inversión

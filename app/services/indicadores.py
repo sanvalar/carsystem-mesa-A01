@@ -144,7 +144,8 @@ def ab_recordatorio(conn: sqlite3.Connection) -> list[dict]:
 
 def campanas(conn: sqlite3.Connection) -> list[dict]:
     params = obtener_parametros(conn)
-    umbral = float(params.get("roas_umbral", 2.0))
+    umbral = float(params.get("roas_umbral", 3.1))
+    costo_max = float(params.get("costo_maximo_venta", 202000))
     salida = []
     for c in conn.execute("SELECT * FROM campanas ORDER BY campana_id"):
         c = dict(c)
@@ -157,6 +158,8 @@ def campanas(conn: sqlite3.Connection) -> list[dict]:
         inversion = c["inversion_cop"] or 0
         roas = round(valor / inversion, 2) if inversion else None
         inv_esc = round(inversion * 0.8)
+        costo_venta = round(inversion / ventas) if ventas and inversion else None
+        costo_esc = round(inv_esc / ventas) if ventas and inv_esc else None
         salida.append({
             "campana_id": c["campana_id"], "nombre": c["nombre"], "canal": c["canal"], "tipo": c["tipo"],
             "inversion_cop": inversion,
@@ -165,12 +168,15 @@ def campanas(conn: sqlite3.Connection) -> list[dict]:
                        "cotizaciones": (c["cotizaciones_con_origen"] or 0) + mvp["cot"], "ventas": ventas},
             "cotizaciones_mvp": mvp["cot"], "ventas_mvp": mvp["ventas"],
             "ventas": ventas, "valor_ventas_cop": valor, "roas": roas,
-            "costo_por_venta_cop": round(inversion / ventas) if ventas and inversion else None,
+            "costo_por_venta_cop": costo_venta,
+            "costo_maximo_venta_cop": costo_max,
+            "sobre_costo_maximo": costo_venta is not None and costo_venta > costo_max,
             "bajo_umbral": roas is not None and roas < umbral,
             "escenario_menos_20": {
                 "inversion_cop": inv_esc,
                 "roas_si_ventas_constantes": round(valor / inv_esc, 2) if inv_esc else None,
-                "costo_por_venta_si_ventas_constantes": round(inv_esc / ventas) if ventas and inv_esc else None,
+                "costo_por_venta_si_ventas_constantes": costo_esc,
+                "dentro_costo_maximo": costo_esc is not None and costo_esc <= costo_max,
                 "supuesto": "Las ventas se mantienen con 20 % menos de inversión (escenario optimista).",
             },
             "nota_medicion": c["nota_medicion"],

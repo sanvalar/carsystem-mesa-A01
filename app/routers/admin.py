@@ -279,9 +279,10 @@ def alerta_roas(request: Request, usuario: dict = Depends(solo_admin), conn: sql
     enviado = False
     if bajas:
         # asunto y mensaje ya redactados: en Make la ruta solo arrastra campos, como en las demás
-        lineas = [f"- {c['campana_id']} · {c['nombre']}: ROAS {c['roas']} (inversión {formatear_cop(c['inversion_cop'])})"
+        lineas = [f"- {c['campana_id']} · {c['nombre']}: ROAS {c['roas']} (inversión {formatear_cop(c['inversion_cop'])}, "
+                  f"costo por venta {formatear_cop(c['costo_por_venta_cop'])} frente a un máximo de {formatear_cop(c['costo_maximo_venta_cop'])})"
                   for c in bajas]
-        mensaje = (f"Hola equipo de Marketing,\n\n{len(bajas)} campaña(s) tienen el ROAS por debajo del umbral de {umbral}:\n"
+        mensaje = (f"Hola equipo de Marketing,\n\n{len(bajas)} campaña(s) tienen el ROAS por debajo del equilibrio de {umbral} (1 ÷ margen bruto):\n"
                    + "\n".join(lineas)
                    + "\n\nRevisen la inversión o el mensaje de estas campañas. Detalle en el panel de Gerencia → Campañas.\nCarsystem")
         enviado = enviar_make(conn, "alerta_roas", {

@@ -318,9 +318,9 @@
     tabla(tc, [{ t: "Campaña", f: c => `${c.campana_id} · ${c.nombre}` }, { t: "Inversión", f: c => U.cop(c.inversion_cop), num: true },
       { t: "Ventas", k: "ventas", num: true }, { t: "Valor", f: c => U.cop(c.valor_ventas_cop), num: true },
       { t: "ROAS", f: c => c.roas == null ? "—" : el("span", { class: `insignia ${c.bajo_umbral ? "ins-mal" : "ins-ok"}`, text: c.roas }) },
-      { t: "Costo/venta", f: c => U.cop(c.costo_por_venta_cop), num: true },
+      { t: "Costo/venta", f: c => c.costo_por_venta_cop == null ? "—" : el("span", { class: `insignia ${c.sobre_costo_maximo ? "ins-mal" : "ins-ok"}`, text: U.cop(c.costo_por_venta_cop) }), num: true },
       { t: "−20 %: ROAS", f: c => c.escenario_menos_20.roas_si_ventas_constantes ?? "—", num: true }], campanas);
-    gc.append(el("div", { class: "tabla-scroll" }, tc), el("p", { class: "ayuda", text: "Escenario −20 %: supone ventas constantes con menos inversión. Enlaces de atribución: /?c=WA-CMP01 … WA-CMP05." }), msgC,
+    gc.append(el("div", { class: "tabla-scroll" }, tc), el("p", { class: "ayuda", text: `ROAS de equilibrio = 1 ÷ margen bruto (32,4 %) ≈ 3,1. Costo máximo por venta = utilidad bruta promedio por venta (${U.cop(campanas[0]?.costo_maximo_venta_cop)}). Escenario −20 %: supone ventas constantes con menos inversión. Atribución: /?c=WA-CMP01 … WA-CMP05 y lanzamiento /?c=WA-LANZ01.` }), msgC,
       el("button", { class: "boton secundario", type: "button", text: "Enviar alerta de ROAS a Make", onclick: async () => {
         try { const r = await API.post("/api/campanas/alerta-roas", undefined, auth); U.aviso(msgC, r.enviado_a_make ? "ok" : "alerta", `Bajo umbral: ${r.campanas_bajo_umbral.join(", ") || "ninguna"}. ${r.enviado_a_make ? "Enviado a Make." : "Make no disponible (contingencia registrada)."}`); }
         catch (e) { U.aviso(msgC, "error", e.message); }
