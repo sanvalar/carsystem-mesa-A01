@@ -130,3 +130,11 @@ def test_umbral_roas_de_equilibrio_y_costo_maximo_por_venta(cliente, gerencia):
     assert camp["CMP-02"]["costo_por_venta_cop"] == 425000 and camp["CMP-02"]["sobre_costo_maximo"]
     assert not camp["CMP-02"]["escenario_menos_20"]["dentro_costo_maximo"]  # ni con 20 % menos de inversión
     assert camp["CMP-03"]["costo_por_venta_cop"] is None  # orgánica: sin inversión
+
+
+def test_cada_referencia_del_catalogo_tiene_su_foto(cliente):
+    skus = [p["sku"] for p in cliente.get("/api/catalogo").json()]
+    assert len(skus) == 12
+    for sku in skus:
+        r = cliente.get(f"/static/img/productos/{sku}.webp")
+        assert r.status_code == 200 and r.headers["content-type"] == "image/webp", sku

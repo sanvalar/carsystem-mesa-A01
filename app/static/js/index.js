@@ -66,12 +66,19 @@
     for (const p of lista) cont.append(tarjeta(p));
   }
 
+  // Foto de la referencia (app/static/img/productos/<SKU>.webp); si falta, vuelve el ícono de la categoría.
+  function foto(p) {
+    const icono = ICONOS[p.categoria] || "⚙️";
+    return el("img", { src: `/static/img/productos/${encodeURIComponent(p.sku)}.webp`, alt: p.producto, loading: "lazy",
+      width: 640, height: 640, onerror: e => e.target.replaceWith(document.createTextNode(icono)) });
+  }
+
   function tarjeta(p) {
     const clase = p.existencias <= 0 ? "no" : p.estado_existencias === "Pocas unidades" ? "pocas" : "ok";
     const texto = p.existencias <= 0 ? `Sin existencias · reposición ~${p.tiempo_reposicion_dias} días`
       : `${p.existencias} disponibles${clase === "pocas" ? " · pocas unidades" : ""}`;
     return el("article", { class: "card" },
-      el("div", { class: "art" }, el("span", { class: "cat", text: p.categoria }), ICONOS[p.categoria] || "⚙️"),
+      el("div", { class: "art" }, el("span", { class: "cat", text: p.categoria }), foto(p)),
       el("div", { class: "body" },
         el("small", { text: `${p.sku} · ${p.marca_repuesto} ${p.referencia_fabricante}` }),
         el("h3", { text: p.producto }),
