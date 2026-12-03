@@ -63,6 +63,8 @@ Para recrear la base desde cero: `./iniciar.sh --reiniciar` o `iniciar.bat --rei
 | Panel (bandeja, cierres, tablero, clientes, inventario, gerencia) | `/panel` |
 | Documentación automática de la API | `/docs` (Swagger) y `/redoc` |
 
+**Manual de usuario** (cliente, asesor, gerencia y cliente registrado, con capturas): [`docs/Manual_de_usuario_Carsystem.pdf`](docs/Manual_de_usuario_Carsystem.pdf).
+
 ## 2. Estructura de carpetas
 
 ```

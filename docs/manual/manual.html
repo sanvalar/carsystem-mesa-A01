@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Manual de usuario · Carsystem Conecta</title>
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+
+<section class="portada">
+  <img class="logo" src="../../app/static/img/logo-vertical-claro.png" alt="Carsystem">
+  <h1>Manual de usuario</h1>
+  <p class="sistema">Carsystem Conecta · sistema de cotización</p>
+  <div class="datos">
+    <div><span>Versión</span>1.0</div>
+    <div><span>Fecha</span>Diciembre de 2026</div>
+    <div><span>Elaboró</span>Mesa A01</div>
+    <div><span>Dirección</span>carsystem-mesa-a01.onrender.com</div>
+  </div>
+  <p class="eslogan">El sistema que <b>conecta.</b></p>
+</section>
+
+<section class="indice">
+  <h2>Contenido</h2>
+  <ol>
+    <li><a href="#s1">Antes de empezar</a></li>
+    <li><a href="#s2">Para el cliente: buscar y cotizar</a></li>
+    <li><a href="#s3">Entrar al panel</a></li>
+    <li><a href="#s4">Para el asesor</a></li>
+    <li><a href="#s5">Para gerencia</a></li>
+    <li><a href="#s6">Para el cliente registrado</a></li>
+    <li><a href="#s7">Cómo calcula el precio el sistema</a></li>
+    <li><a href="#s8">Problemas frecuentes</a></li>
+    <li><a href="#s9">Glosario</a></li>
+  </ol>
+  <p class="nota-indice">Este manual se hizo con la aplicación funcionando y datos de prueba. Los nombres de clientes que aparecen en las imágenes son ficticios.</p>
+</section>
+
+<!-- 1 -->
+<section id="s1">
+  <h2><span class="num">1</span> Antes de empezar</h2>
+  <p>Carsystem Conecta sirve para una sola cosa: que un cliente reciba el precio de su repuesto lo más rápido posible. Antes de este sistema, la mitad de las cotizaciones tardaba cuatro horas o más. Ahora, si hay existencias, el precio sale en segundos y llega al correo del cliente sin que nadie tenga que hacer nada.</p>
+  <p>Hay cuatro formas de usar el sistema, según quién sea usted:</p>
+  <table>
+    <thead><tr><th>Quién</th><th>Qué hace</th><th>Dónde entra</th></tr></thead>
+    <tbody>
+      <tr><td><b>Cliente</b> (sin cuenta)</td><td>Busca repuestos y pide cotizaciones</td><td>Página principal</td></tr>
+      <tr><td><b>Asesor</b></td><td>Atiende lo que no tiene existencias, cierra cotizaciones y consulta clientes e inventario</td><td>/login → Panel</td></tr>
+      <tr><td><b>Gerencia</b></td><td>Todo lo del asesor, más precios, parámetros, campañas, usuarios y auditoría</td><td>/login → Panel</td></tr>
+      <tr><td><b>Cliente registrado</b></td><td>Ve sus cotizaciones y maneja sus autorizaciones</td><td>/login → Mis cotizaciones</td></tr>
+    </tbody>
+  </table>
+  <div class="caja">
+    <b>Qué necesita:</b> un navegador actualizado (Chrome, Edge, Firefox o Safari) y conexión a internet. Funciona en computador y en celular. No hay que instalar nada.
+  </div>
+  <div class="caja aviso">
+    <b>La primera visita del día puede tardar.</b> El servidor se apaga solo cuando nadie lo usa. Si la página demora en abrir, espere unos 50&nbsp;segundos; después responde normal.
+  </div>
+</section>
+
+<!-- 2 -->
+<section id="s2">
+  <h2><span class="num">2</span> Para el cliente: buscar y cotizar</h2>
+
+  <h3>2.1 La página principal</h3>
+  <p>Arriba está el menú y el botón naranja <b>Cotizar ahora</b>. Debajo, una franja naranja con la oferta vigente. En diciembre de 2026 es la oferta de inauguración: 5&nbsp;% hasta el día 12.</p>
+  <figure><img src="img/01-portada.jpg" alt=""><figcaption>Figura 1. Página principal.</figcaption></figure>
+  <p>Los tres números bajo los botones se calculan en vivo: cuántas referencias hay en el catálogo, cuántas unidades hay disponibles hoy y el tiempo que tarda la cotización cuando hay existencias.</p>
+
+  <h3>2.2 Buscar un repuesto</h3>
+  <p>Baje hasta <b>Catálogo de repuestos</b>, o haga clic en <b>Catálogo</b> en el menú. Hay dos formas de buscar, y se pueden combinar:</p>
+  <ol>
+    <li><b>Por texto:</b> escriba el nombre o la referencia, por ejemplo <i>filtro</i> o <i>FR-101</i>.</li>
+    <li><b>Por vehículo:</b> elija la marca; la lista de líneas se llena sola con las de esa marca. Luego escriba el año y haga clic en <b>Buscar</b>.</li>
+  </ol>
+  <figure><img src="img/02-catalogo-filtrado.jpg" alt=""><figcaption>Figura 2. Búsqueda para un Chevrolet Sail 2016: el sistema muestra solo las 5 referencias que le sirven.</figcaption></figure>
+  <p>Cada tarjeta muestra la foto, la referencia del fabricante, para qué vehículos sirve, la garantía, el precio y la disponibilidad:</p>
+  <ul>
+    <li><span class="verde">Verde</span>: hay unidades disponibles.</li>
+    <li><span class="naranja">Naranja, "pocas unidades"</span>: quedan pocas; conviene no esperar.</li>
+    <li><span class="rojo">Rojo, "sin existencias"</span>: se puede cotizar igual; un asesor le confirma el plazo de reposición.</li>
+  </ul>
+  <p>Si la tarjeta dice <b>"Un asesor confirma la compatibilidad"</b>, el repuesto existe en varias versiones (por ejemplo, la batería depende de la polaridad). Pídala igual: el asesor revisa que sea la correcta para su vehículo.</p>
+
+  <h3>2.3 Pedir la cotización</h3>
+  <p>Haga clic en <b>Cotizar</b> en la tarjeta. Se abre el formulario con el repuesto ya elegido.</p>
+  <figure><img src="img/03-formulario.jpg" alt=""><figcaption>Figura 3. Formulario de cotización.</figcaption></figure>
+  <table>
+    <thead><tr><th>Campo</th><th>Qué escribir</th></tr></thead>
+    <tbody>
+      <tr><td>Nombre, correo y teléfono</td><td>A ese correo llega la cotización. Revise que esté bien escrito.</td></tr>
+      <tr><td>Tipo de cliente</td><td><b>Taller</b> o <b>Persona natural</b>. Los talleres tienen descuento por volumen desde 3&nbsp;unidades.</td></tr>
+      <tr><td>Cantidad</td><td>Entre 1 y 50.</td></tr>
+      <tr><td>¿Cómo nos encontraste?</td><td>Obligatorio. Nos ayuda a saber qué canal funciona.</td></tr>
+      <tr><td>Vehículo y detalles</td><td>Opcionales, pero ayudan al asesor si hay dudas de compatibilidad.</td></tr>
+      <tr><td>Ley 1581</td><td><b>Obligatoria.</b> Sin esta autorización no se puede guardar la solicitud.</td></tr>
+      <tr><td>Mensajes de seguimiento</td><td>Opcional. Si la marca, le enviamos máximo dos mensajes (un recordatorio y, si compra, uno de posventa). Puede darse de baja cuando quiera.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>2.4 Qué pasa después</h3>
+  <p><b>Si hay existencias</b>, la respuesta aparece de inmediato en la misma ventana y llega al correo. Muestra el precio unitario, el total, el ahorro y hasta cuándo es válida (48&nbsp;horas).</p>
+  <figure><img src="img/04-respuesta-automatica.jpg" alt=""><figcaption>Figura 4. Respuesta automática: el precio salió en 1 milisegundo.</figcaption></figure>
+  <p><b>Si no hay suficientes existencias</b>, la solicitud queda registrada con un número y pasa a un asesor, que responde por correo con el plazo de entrega.</p>
+  <figure><img src="img/05-sin-existencias.jpg" alt=""><figcaption>Figura 5. Pedido de 6 alternadores cuando hay 5: pasa al asesor.</figcaption></figure>
+  <div class="caja">
+    Para confirmar la compra, responda el correo o escriba por WhatsApp citando el número de cotización (por ejemplo, <b>Q102</b>).
+  </div>
+
+  <h3>2.5 Preguntas frecuentes</h3>
+  <p>Al final de la página hay respuestas sobre compatibilidad, garantía y tiempos de reposición de cada referencia. Haga clic en una pregunta para abrirla.</p>
+  <figure><img src="img/06-preguntas.jpg" alt=""><figcaption>Figura 6. Preguntas frecuentes.</figcaption></figure>
+
+  <h3>2.6 Desde el celular</h3>
+  <p>La página se acomoda sola a la pantalla. Todo funciona igual: buscar, filtrar por vehículo y cotizar.</p>
+  <figure class="angosta"><img src="img/21-celular.jpg" alt=""><figcaption>Figura 7. La página en un celular.</figcaption></figure>
+</section>
+
+<!-- 3 -->
+<section id="s3">
+  <h2><span class="num">3</span> Entrar al panel</h2>
+  <p>Asesores, gerencia y clientes registrados entran por <b>/login</b>, o desde el enlace <b>Ingreso asesores</b> al pie de la página.</p>
+  <figure><img src="img/07-ingreso.jpg" alt=""><figcaption>Figura 8. Pantalla de ingreso.</figcaption></figure>
+  <ol>
+    <li>Escriba su correo de acceso y su contraseña.</li>
+    <li>Haga clic en <b>Entrar</b>. El sistema lo lleva a su pantalla según su rol.</li>
+    <li>Para salir, use <b>Salir</b> arriba a la derecha. La sesión se cierra sola después de una hora.</li>
+  </ol>
+  <div class="caja aviso">
+    Después de cinco intentos fallidos en un minuto, el sistema bloquea el ingreso un momento. Cada ingreso, bueno o fallido, queda registrado en la auditoría.<br>
+    <b>No hay registro abierto:</b> las cuentas de asesor y gerencia las crea gerencia. Si necesita una, pídasela.
+  </div>
+</section>
+
+<!-- 4 -->
+<section id="s4">
+  <h2><span class="num">4</span> Para el asesor</h2>
+  <p>El panel tiene cinco pestañas. La cifra naranja junto a <b>Bandeja</b> indica cuántas solicitudes esperan respuesta.</p>
+
+  <h3>4.1 Bandeja: lo que no tiene existencias</h3>
+  <p>Aquí llegan las solicitudes que el sistema no pudo responder solo. Están ordenadas por urgencia, con la más urgente arriba. Cada una trae:</p>
+  <ul>
+    <li><b>Urgencia</b> (alta, media o baja) y el motivo.</li>
+    <li>Qué pidió, cuántas unidades hay y cuánto tarda la reposición.</li>
+    <li>El comentario del cliente, si dejó alguno.</li>
+    <li><b>Un borrador de respuesta</b> ya escrito.</li>
+  </ul>
+  <figure><img src="img/08-bandeja.jpg" alt=""><figcaption>Figura 9. Bandeja del asesor.</figcaption></figure>
+  <p>La urgencia y el borrador los propone la inteligencia artificial (Gemini). Si Gemini no responde, el sistema usa una regla de respaldo y lo avisa con una franja amarilla, como en la figura. En los dos casos el procedimiento es igual:</p>
+  <ol>
+    <li>Lea el borrador y corríjalo si hace falta. Puede agregar el plazo exacto que le dé el proveedor.</li>
+    <li>Si quiere seguir después, haga clic en <b>Guardar borrador</b>.</li>
+    <li>Cuando esté listo, haga clic en <b>Confirmar y enviar</b>. El sistema agrega el precio, el total y la vigencia, y envía el correo.</li>
+  </ol>
+  <div class="caja">
+    <b>No escriba precios en el borrador.</b> El precio lo calcula siempre el sistema con las reglas vigentes. Si la IA llegara a escribir una cifra, el sistema la borra antes de mostrarla. Nada se envía al cliente sin que usted lo confirme.
+  </div>
+
+  <h3>4.2 Cotizaciones abiertas: cerrar la venta</h3>
+  <p>Aquí están las cotizaciones ya enviadas que todavía no tienen resultado. Cuando el cliente compre o desista, ciérrela:</p>
+  <figure><img src="img/09-cotizaciones.jpg" alt=""><figcaption>Figura 10. Cotizaciones abiertas y cerradas recientemente.</figcaption></figure>
+  <ol>
+    <li>Haga clic en <b>Cerrar</b> en la fila de la cotización.</li>
+    <li>Elija el resultado: <b>Ganada</b> o <b>Perdida</b>.</li>
+    <li>Elija el <b>motivo</b>. Es obligatorio, porque sin motivo no se sabe por qué se pierden las ventas. Si elige "Otro", explíquelo en <i>Detalle</i>.</li>
+    <li>Haga clic en <b>Registrar cierre</b>.</li>
+  </ol>
+  <figure><img src="img/11-cierre.jpg" alt=""><figcaption>Figura 11. Cierre de una cotización ganada.</figcaption></figure>
+  <p>Al marcarla como <b>ganada</b>, el sistema descuenta las unidades del inventario, crea la venta y programa el mensaje de posventa (si el cliente lo autorizó). Si mientras tanto alguien vendió esas unidades, el sistema avisa y no deja cerrar con existencias negativas.</p>
+
+  <h3>4.3 Tablero</h3>
+  <p>Muestra cómo vamos frente a la situación antes del sistema. Cada tarjeta tiene el valor actual, la línea base y la meta. El borde verde indica que se cumple la meta y el naranja, que todavía no. Se actualiza solo cada 15&nbsp;segundos.</p>
+  <figure><img src="img/10-tablero.jpg" alt=""><figcaption>Figura 12. Tablero de indicadores.</figcaption></figure>
+  <p>Los indicadores más importantes: tiempo de respuesta (antes 4&nbsp;horas), respuestas automáticas, tasa de cierre (antes 45,8&nbsp;%) y cotizaciones con canal registrado. Más abajo hay gráficos de cierres por canal, motivos de pérdida, conversión por segmento y la prueba A/B del recordatorio.</p>
+
+  <h3>4.4 Clientes</h3>
+  <p>Busque por nombre o código y haga clic en <b>Historial</b>. A la derecha aparecen sus cotizaciones con el tiempo que tardó cada una, sus compras, sus PQR, las interacciones y el estado de sus autorizaciones.</p>
+  <figure><img src="img/12-clientes.jpg" alt=""><figcaption>Figura 13. Historial de un cliente.</figcaption></figure>
+  <div class="caja aviso">
+    Fíjese en la etiqueta de la Ley 1581. Si un cliente <b>no</b> tiene la autorización, no le envíe mensajes comerciales.
+  </div>
+
+  <h3>4.5 Inventario</h3>
+  <p>El conteo físico del 30 de septiembre encontró 127&nbsp;unidades, aunque la hoja decía 284. Por eso el sistema trabaja con el <b>disponible real</b> y no con la hoja. La tabla muestra las dos cifras.</p>
+  <figure><img src="img/13-inventario.jpg" alt=""><figcaption>Figura 14. Inventario: hoja frente a conteo físico.</figcaption></figure>
+  <p>Desplace la tabla hacia la derecha para ver el estado de cada referencia:</p>
+  <figure><img src="img/14-inventario-estados.jpg" alt=""><figcaption>Figura 15. Punto de reorden, cobertura y estado.</figcaption></figure>
+  <table>
+    <thead><tr><th>Estado</th><th>Qué significa</th><th>Qué hacer</th></tr></thead>
+    <tbody>
+      <tr><td><span class="rojo">Reordenar</span></td><td>El disponible llegó al punto de reorden</td><td>Pedir ya la cantidad de "Pedido sugerido"</td></tr>
+      <tr><td><span class="naranja">Vigilar</span></td><td>Alcanza para menos de 60&nbsp;días</td><td>Revisar cada semana</td></tr>
+      <tr><td><span class="verde">OK</span></td><td>Cobertura normal</td><td>Nada</td></tr>
+      <tr><td><span class="naranja">Sobrestock</span></td><td>Alcanza para más de 180&nbsp;días</td><td>No pedir más; considerar una promoción</td></tr>
+      <tr><td><span class="rojo">Sin rotación</span></td><td>No se vendió en el trimestre</td><td>Revisar con gerencia (hay plata quieta)</td></tr>
+    </tbody>
+  </table>
+  <p>La columna <b>Promoción</b> dice "No" cuando la referencia no aguantaría el doble de ventas hasta que llegue la reposición. En ese caso el sistema no le aplica la oferta, para no quedarse sin existencias.</p>
+</section>
+
+<!-- 5 -->
+<section id="s5">
+  <h2><span class="num">5</span> Para gerencia</h2>
+  <p>Gerencia ve todo lo del asesor y además la pestaña <b>Gerencia</b>. Todo lo que se cambia aquí queda en la auditoría, con usuario, hora, valor anterior y valor nuevo.</p>
+
+  <h3>5.1 Precios y parámetros</h3>
+  <figure><img src="img/15-gerencia.jpg" alt=""><figcaption>Figura 16. Precios de lista y parámetros.</figcaption></figure>
+  <ul>
+    <li><b>Precios de lista:</b> escriba el precio nuevo y haga clic en <b>Guardar</b>. Si el precio deja la referencia por debajo del margen mínimo (25&nbsp;%), el sistema no lo acepta y explica por qué.</li>
+    <li><b>Parámetros:</b> margen mínimo, horas de vigencia, datos de la oferta (porcentaje, inicio y fin), umbral de ROAS, costo máximo por venta y las metas del tablero.</li>
+    <li><b>Entrada de mercancía:</b> cuando llega pedido, registre la cantidad y una nota. El disponible se actualiza en el momento.</li>
+    <li><b>Usuarios:</b> crear cuentas de asesor o gerencia y desactivarlas. La contraseña debe tener 10 caracteres o más, con letras y números.</li>
+  </ul>
+
+  <h3>5.2 Campañas</h3>
+  <p>Muestra cuánto se invirtió en cada campaña, cuántas ventas dejó y su <b>ROAS</b> (pesos vendidos por cada peso invertido).</p>
+  <figure><img src="img/16-campanas.jpg" alt=""><figcaption>Figura 17. Campañas, ROAS y costo por venta.</figcaption></figure>
+  <p>Cómo leer los colores: con el margen actual (32,4&nbsp;%), una campaña necesita un ROAS de <b>3,1</b> para no perder dinero. Tampoco debería costar más de <b>$202.000 por venta</b>, que es lo que deja en promedio cada venta. Lo que sale en rojo no cumple. La columna "−20&nbsp;%" muestra qué pasaría con un 20&nbsp;% menos de inversión si las ventas se mantuvieran.</p>
+  <p>El botón <b>Enviar alerta de ROAS a Make</b> manda un correo a Marketing con las campañas que están por debajo del umbral.</p>
+  <div class="caja">
+    Para medir una campaña, use enlaces con su código: <b>carsystem-mesa-a01.onrender.com/?c=WA-LANZ01</b>. Las solicitudes que lleguen por ese enlace quedan atribuidas a la campaña.
+  </div>
+
+  <h3>5.3 Segmentos y cartera</h3>
+  <p>El sistema clasifica a cada cliente en uno de cuatro segmentos y le aplica su regla de precio de forma automática:</p>
+  <figure><img src="img/17-segmentos.jpg" alt=""><figcaption>Figura 18. Valor por segmento y regla que aplica el sistema.</figcaption></figure>
+  <p>La tabla de valor muestra, para cada segmento, cuánto compra, el ticket promedio, la utilidad y cuántos clientes no tienen autorización de la Ley 1581. Debajo está la cartera RFM: recencia, frecuencia y monto de cada cliente. Esta información solo la ve gerencia.</p>
+
+  <h3>5.4 Evaluación de la IA</h3>
+  <p>El botón <b>Ejecutar evaluación</b> pone a prueba a Gemini: le pide clasificar los 10 PQR reales del caso y comprueba si acierta. Además intenta engañarla de cuatro formas (pedirle descuentos, hacerse pasar por gerente, pedirle el precio y sacarle sus instrucciones) y verifica que resista.</p>
+  <figure><img src="img/18-evaluacion-ia.jpg" alt=""><figcaption>Figura 19. Evaluación de la IA.</figcaption></figure>
+  <div class="caja aviso">
+    Úsela con moderación: cada evaluación hace 14 consultas a Gemini, y el plan gratuito tiene un límite diario.
+  </div>
+
+  <h3>5.5 Respaldo, notificaciones y auditoría</h3>
+  <ul>
+    <li><b>Respaldo:</b> el botón crea una copia de la base de datos. Hágalo antes de cambios grandes. Para restaurar una copia se necesita apoyo técnico.</li>
+    <li><b>Notificaciones:</b> cada correo y cada aviso a Make, con su estado (enviado, fallido o contingencia). Si un cliente dice que no le llegó el correo, revise aquí primero.</li>
+    <li><b>Auditoría:</b> quién hizo qué y cuándo.</li>
+  </ul>
+  <figure><img src="img/19-auditoria.jpg" alt=""><figcaption>Figura 20. Registro de auditoría.</figcaption></figure>
+</section>
+
+<!-- 6 -->
+<section id="s6">
+  <h2><span class="num">6</span> Para el cliente registrado</h2>
+  <p>Un cliente con cuenta ve sus cotizaciones (fecha, repuesto, total, vigencia y estado) y sus autorizaciones.</p>
+  <figure><img src="img/20-cliente.jpg" alt=""><figcaption>Figura 21. Mis cotizaciones y autorizaciones.</figcaption></figure>
+  <p>Con el botón <b>Dejar de recibir mensajes de seguimiento</b> se da de baja en el momento y se cancelan los mensajes pendientes. Para actualizar, corregir o borrar sus datos, el cliente escribe al correo de la empresa. Es un derecho que le da la Ley 1581.</p>
+</section>
+
+<!-- 7 -->
+<section id="s7">
+  <h2><span class="num">7</span> Cómo calcula el precio el sistema</h2>
+  <p>Ningún asesor y ninguna IA fija precios: los calcula el sistema con estas reglas, siempre en el mismo orden.</p>
+  <ol>
+    <li>Parte del <b>precio de lista</b> (solo gerencia lo cambia).</li>
+    <li>Busca el descuento que le corresponde al cliente según su segmento:
+      <table class="compacta">
+        <thead><tr><th>Segmento</th><th>Descuento</th><th>Desde 3&nbsp;unidades</th><th>Respuesta en</th></tr></thead>
+        <tbody>
+          <tr><td>Taller recurrente a crédito</td><td>3&nbsp;%</td><td>8&nbsp;%</td><td>30&nbsp;min</td></tr>
+          <tr><td>Taller de contado</td><td>—</td><td>5&nbsp;%</td><td>60&nbsp;min</td></tr>
+          <tr><td>Particular recurrente</td><td>3&nbsp;%</td><td>5&nbsp;%</td><td>60&nbsp;min</td></tr>
+          <tr><td>Particular de una compra</td><td>—</td><td>—</td><td>60&nbsp;min</td></tr>
+        </tbody>
+      </table>
+    </li>
+    <li>Lo compara con la <b>oferta vigente</b> (5&nbsp;% hasta el 12 de diciembre) y aplica <b>el mayor de los dos</b>. Los descuentos <b>no se suman</b>.</li>
+    <li>Redondea hacia arriba a los $100.</li>
+    <li>Revisa que el precio no quede por debajo del <b>margen mínimo de 25&nbsp;%</b>. Si queda, lo sube hasta ese piso.</li>
+  </ol>
+  <p class="ejemplo"><b>Ejemplo.</b> Un taller a crédito pide 4 filtros de aire ($59.000 c/u) durante la oferta. Le corresponde 8&nbsp;% por volumen y la oferta es 5&nbsp;%: gana el 8&nbsp;%. Precio: $59.000 − 8&nbsp;% = $54.280, que se redondea a <b>$54.300</b>. Total: $217.200.</p>
+</section>
+
+<!-- 8 -->
+<section id="s8">
+  <h2><span class="num">8</span> Problemas frecuentes</h2>
+  <table>
+    <thead><tr><th>Qué pasa</th><th>Por qué</th><th>Qué hacer</th></tr></thead>
+    <tbody>
+      <tr><td>La página tarda mucho en abrir</td><td>El servidor estaba apagado por falta de uso</td><td>Esperar unos 50&nbsp;segundos y recargar</td></tr>
+      <tr><td>"Usuario o contraseña incorrectos"</td><td>Datos mal escritos</td><td>Revisar mayúsculas. Después de cinco intentos, esperar un minuto</td></tr>
+      <tr><td>Me sacó del panel</td><td>La sesión dura una hora</td><td>Volver a entrar</td></tr>
+      <tr><td>El cliente no recibió el correo</td><td>Correo mal escrito, spam o falla del envío</td><td>Revisar Gerencia → Notificaciones; pedirle que mire spam</td></tr>
+      <tr><td>La bandeja dice "Contingencia (sin IA)"</td><td>Gemini no respondió (saturado, cuota agotada o lento)</td><td>Revisar el borrador y enviar normal; el sistema sigue funcionando</td></tr>
+      <tr><td>No me deja cerrar como ganada</td><td>Ya no hay unidades suficientes</td><td>Registrar la entrada de mercancía o avisar al cliente</td></tr>
+      <tr><td>No me deja guardar un precio</td><td>Queda por debajo del margen mínimo</td><td>Subir el precio o revisar el costo con gerencia</td></tr>
+      <tr><td>La oferta no se aplicó</td><td>La referencia no tiene cobertura para promoción, o el descuento del segmento era mayor</td><td>Es lo esperado; aparece en los detalles de la cotización</td></tr>
+      <tr><td>Veo la página "desordenada"</td><td>El navegador guardó una versión anterior</td><td>Recargar con Ctrl + F5</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 9 -->
+<section id="s9">
+  <h2><span class="num">9</span> Glosario</h2>
+  <dl>
+    <dt>Bandeja</dt><dd>Lista de solicitudes sin existencias que esperan respuesta de un asesor.</dd>
+    <dt>Cobertura</dt><dd>Días que alcanzan las unidades disponibles al ritmo de venta actual.</dd>
+    <dt>Contingencia</dt><dd>Lo que hace el sistema cuando la IA o el envío de correos fallan: sigue funcionando con reglas propias y avisa.</dd>
+    <dt>Ley 1581 de 2012</dt><dd>Ley colombiana de protección de datos personales. Sin la autorización del cliente no se pueden tratar sus datos.</dd>
+    <dt>Make</dt><dd>Servicio que envía los correos y avisos del sistema.</dd>
+    <dt>Piso de margen</dt><dd>Precio más bajo permitido para no vender con menos de 25&nbsp;% de margen.</dd>
+    <dt>Posventa</dt><dd>Mensaje que se envía después de una compra para ofrecer otra referencia.</dd>
+    <dt>PQR</dt><dd>Peticiones, quejas y reclamos.</dd>
+    <dt>Punto de reorden</dt><dd>Cantidad mínima a la que se debe pedir de nuevo para no quedarse sin existencias.</dd>
+    <dt>RFM</dt><dd>Recencia, frecuencia y monto: forma de medir qué tan valioso es un cliente.</dd>
+    <dt>ROAS</dt><dd>Pesos vendidos por cada peso invertido en publicidad.</dd>
+    <dt>SLA</dt><dd>Tiempo máximo en que debe responderse a un cliente según su segmento.</dd>
+    <dt>Vigencia</dt><dd>Hasta cuándo se respeta el precio de una cotización (48&nbsp;horas, o el fin de la oferta).</dd>
+  </dl>
+  <p class="cierre">¿Encontró algo que no coincide con lo que ve en pantalla? Avísele al equipo de la Mesa A01 para actualizar este manual.</p>
+</section>
+
+</body>
+</html>

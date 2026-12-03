@@ -165,3 +165,15 @@ def test_migracion_agrega_reglas_por_segmento_a_bases_anteriores(tmp_path):
     assert con.execute("SELECT COUNT(*) FROM reglas_segmento").fetchone()[0] == 4
     assert con.execute("SELECT valor FROM parametros WHERE clave = 'roas_umbral'").fetchone()[0] == "2.0"  # no pisa
     assert asegurar_esquema(con) == []  # idempotente
+
+
+def test_motivo_de_contingencia_es_legible_para_el_asesor():
+    import httpx
+    from app.services.ia import motivo_contingencia
+    pedido = httpx.Request("POST", "https://generativelanguage.googleapis.com/v1beta/models/x:generateContent")
+    saturado = httpx.HTTPStatusError("503", request=pedido, response=httpx.Response(503, request=pedido))
+    cuota = httpx.HTTPStatusError("429", request=pedido, response=httpx.Response(429, request=pedido))
+    assert motivo_contingencia(saturado) == "Gemini está saturado en este momento"
+    assert motivo_contingencia(cuota) == "se agotó la cuota de Gemini por ahora"
+    assert motivo_contingencia(httpx.ReadTimeout("lento")) == "Gemini tardó demasiado en responder"
+    assert "googleapis" not in motivo_contingencia(saturado)

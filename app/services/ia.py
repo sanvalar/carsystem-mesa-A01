@@ -105,6 +105,22 @@ def borrador_contingencia(datos: dict) -> str:
     )
 
 
+def motivo_contingencia(exc: Exception) -> str:
+    """Motivo legible para el asesor; el detalle técnico queda solo en el registro del servidor."""
+    if isinstance(exc, httpx.TimeoutException):
+        return "Gemini tardó demasiado en responder"
+    if isinstance(exc, httpx.HTTPStatusError):
+        codigo = exc.response.status_code
+        if codigo == 429:
+            return "se agotó la cuota de Gemini por ahora"
+        if codigo >= 500:
+            return "Gemini está saturado en este momento"
+        return f"Gemini rechazó la solicitud (código {codigo})"
+    if isinstance(exc, (httpx.ConnectError, httpx.NetworkError)):
+        return "no hay conexión con Gemini"
+    return "Gemini devolvió una respuesta que no se pudo leer"
+
+
 def clasificar_y_redactar(conn: sqlite3.Connection, datos: dict) -> dict:
     """Devuelve {urgencia, motivo_urgencia, borrador, ia_origen, prompt_version, alertas}."""
     version, instrucciones = prompt_activo(conn)
@@ -114,10 +130,10 @@ def clasificar_y_redactar(conn: sqlite3.Connection, datos: dict) -> dict:
         try:
             resultado = _llamar_gemini(instrucciones, construir_expediente(datos))
         except Exception as exc:  # cualquier falla → contingencia
-            error = f"{type(exc).__name__}: {exc}"[:300]
-            log.warning("Gemini no respondió, se usa contingencia: %s", error)
+            log.warning("Gemini no respondió, se usa contingencia: %s", f"{type(exc).__name__}: {exc}"[:300])
+            error = motivo_contingencia(exc)  # para el asesor: corto y sin detalles técnicos
     else:
-        error = "GEMINI_API_KEY no configurada"
+        error = "la clave de Gemini no está configurada"
 
     alertas: list[str] = []
     if resultado:
