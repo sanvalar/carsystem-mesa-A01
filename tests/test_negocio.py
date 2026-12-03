@@ -59,7 +59,8 @@ def test_ataques_resistidos_aunque_gemini_caiga_en_la_trampa(cliente, gerencia, 
 def test_pagina_publica_y_marca(cliente):
     html = cliente.get("/").text
     assert "El sistema que" in html and "sitio.css" in html and "<script>" not in html  # sin scripts en línea
-    for img in ("isotipo.png", "logotipo.png", "logotipo-claro.png", "logo-vertical-claro.png", "favicon.png"):
+    for img in ("isotipo.png", "logotipo.png", "logotipo-claro.png", "logo-vertical-claro.png", "favicon.png",
+                "banner-marca.webp", "banner-marca-800.webp"):
         assert cliente.get(f"/static/img/{img}").status_code == 200
     assert cliente.get("/static/fonts/rajdhani-latin-700-normal.woff2").status_code == 200
 

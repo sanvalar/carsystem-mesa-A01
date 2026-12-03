@@ -147,6 +147,14 @@ textarea { min-height: 84px; resize: vertical; }
 .faq details[open] summary::after { content: "–"; }
 .faq details p { color: var(--acero-osc); font-size: 13.5px; line-height: 1.65; margin: 10px 0 0; }
 
+/* Banner de marca */
+.banner-marca { padding: 34px 0 0; }
+.banner-marca a { display: block; border-radius: 14px; overflow: hidden; box-shadow: 0 14px 34px #0B1F3B2E; }
+.banner-marca img { display: block; width: 100%; height: auto; transition: transform .35s ease; }
+.banner-marca a:hover img { transform: scale(1.015); }
+.banner-marca a:focus-visible { outline: 3px solid var(--naranja); outline-offset: 3px; }
+@media (max-width: 520px) { .banner-marca { padding-top: 22px; } .banner-marca a { border-radius: 10px; } }
+
 /* Nosotros */
 .about { display: grid; grid-template-columns: 1fr 1fr; gap: 45px; align-items: center; }
 .about-art { background: linear-gradient(135deg, var(--azul), #213A5C); border-radius: 12px; min-height: 290px; display: grid; place-items: center;
