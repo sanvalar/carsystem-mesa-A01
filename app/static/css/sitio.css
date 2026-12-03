@@ -21,6 +21,7 @@ a { text-decoration: none; color: inherit; }
 h1, h2, h3 { font-family: var(--titulos); font-weight: 700; }
 .oculto { display: none !important; }
 .wrap { width: min(1120px, calc(100% - 36px)); margin: auto; }
+img { max-width: 100%; height: auto; }
 
 /* Barra superior y navegación */
 .top { background: #071427; color: #D4DCE6; padding: 9px 0; font-size: 12px; }
@@ -148,8 +149,9 @@ textarea { min-height: 84px; resize: vertical; }
 .faq details p { color: var(--acero-osc); font-size: 13.5px; line-height: 1.65; margin: 10px 0 0; }
 
 /* Banner de marca */
-.banner-marca { padding: 34px 0 0; }
-.banner-marca a { display: block; border-radius: 14px; overflow: hidden; box-shadow: 0 14px 34px #0B1F3B2E; }
+.banner-marca { padding: 40px 0 8px; }
+.banner-marca a { display: block; max-width: 980px; margin: 0 auto; border-radius: 14px; overflow: hidden;
+  box-shadow: 0 10px 28px #0B1F3B26; border: 1px solid #0B1F3B14; }
 .banner-marca img { display: block; width: 100%; height: auto; transition: transform .35s ease; }
 .banner-marca a:hover img { transform: scale(1.015); }
 .banner-marca a:focus-visible { outline: 3px solid var(--naranja); outline-offset: 3px; }

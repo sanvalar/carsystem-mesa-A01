@@ -71,6 +71,9 @@ async def seguridad_http(request: Request, call_next):
         respuesta.headers["Content-Security-Policy"] = CSP
     if request.url.path.startswith(("/api/", "/reportes/")):
         respuesta.headers["Cache-Control"] = "no-store"
+    elif request.url.path.startswith("/static/") or request.url.path in ("/", "/login", "/panel", "/mis-cotizaciones"):
+        # El navegador revalida siempre (304 si no cambió): nunca mezcla una página nueva con estilos viejos.
+        respuesta.headers["Cache-Control"] = "no-cache"
     if cfg.config.forzar_https:
         respuesta.headers["Strict-Transport-Security"] = "max-age=31536000; includeSubDomains"
     return respuesta

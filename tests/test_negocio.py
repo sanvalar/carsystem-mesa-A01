@@ -139,3 +139,10 @@ def test_cada_referencia_del_catalogo_tiene_su_foto(cliente):
     for sku in skus:
         r = cliente.get(f"/static/img/productos/{sku}.webp")
         assert r.status_code == 200 and r.headers["content-type"] == "image/webp", sku
+
+
+def test_paginas_y_estilos_se_revalidan_y_la_api_no_se_guarda(cliente):
+    """El navegador nunca mezcla una página nueva con estilos viejos; los datos de la API no se guardan."""
+    for ruta in ("/", "/static/css/sitio.css", "/static/js/index.js"):
+        assert cliente.get(ruta).headers.get("cache-control") == "no-cache", ruta
+    assert cliente.get("/api/catalogo").headers.get("cache-control") == "no-store"

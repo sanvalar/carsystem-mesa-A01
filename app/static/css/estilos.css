@@ -45,6 +45,7 @@ h3 { font-size: 1.2rem; }
   display: flex; align-items: center; justify-content: space-between;
   padding: .8rem 1.5rem; gap: 1rem; flex-wrap: wrap;
 }
+img { max-width: 100%; height: auto; }
 .marca { display: flex; align-items: center; gap: .6rem; color: inherit; text-decoration: none; }
 .marca .iso { height: 38px; width: auto; }
 .marca .logotipo { height: 32px; width: auto; display: block; }
