@@ -111,6 +111,20 @@ CREATE TABLE auditoria (
 CREATE INDEX ix_auditoria_fecha ON auditoria(fecha);
 CREATE INDEX ix_auditoria_entidad ON auditoria(entidad, entidad_id);
 
+-- Reglas por segmento comercial (frente E-Commerce): descuento base, descuento por volumen y SLA de respuesta.
+-- Un solo descuento por cotización (el mayor); el piso de margen y la vigencia los aplica la API.
+CREATE TABLE reglas_segmento (
+    segmento           TEXT PRIMARY KEY CHECK (segmento IN ('taller_credito_recurrente','taller_contado',
+                                                            'particular_recurrente','particular_una_compra')),
+    descuento_base     REAL    NOT NULL CHECK (descuento_base    BETWEEN 0 AND 0.5),
+    descuento_volumen  REAL    NOT NULL CHECK (descuento_volumen BETWEEN 0 AND 0.5),
+    umbral_volumen     INTEGER NOT NULL CHECK (umbral_volumen >= 1),
+    sla_respuesta_min  INTEGER NOT NULL CHECK (sla_respuesta_min > 0),
+    prioridad          INTEGER NOT NULL CHECK (prioridad BETWEEN 1 AND 3),
+    canal_principal    TEXT    NOT NULL,
+    mensaje            TEXT    NOT NULL
+);
+
 CREATE TABLE parametros (
     clave            TEXT PRIMARY KEY,
     valor            TEXT NOT NULL,

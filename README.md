@@ -171,9 +171,18 @@ Para comprobar Gemini y Make después de llenar `.env` (no muestra las claves ni
 
 ## 6. Reglas de negocio (todas en la API)
 
-- **Punto de reorden:** demanda diaria (ventas jul–sep ÷ 92 días) × días de reposición + stock mínimo, redondeado hacia arriba.
+- **Punto de reorden (frente E-Commerce):** ⌈demanda diaria × días de reposición + stock de seguridad⌉, con demanda = ventas jul–sep ÷ 92 y seguridad = máx(1, ⌈demanda × 7 días⌉); no usa `stock_minimo`, que no sigue la demanda. Estados: reordenar, vigilar (< 60 días de cobertura), sobrestock (> 180), sin rotación; con pedido sugerido.
 - **Existencias:** la API trabaja con el **conteo físico** (127 unidades), no con la hoja (284). El contraste queda visible en el tablero y en `/api/inventario`.
-- **Precio:** precio de lista, luego descuento por volumen a talleres (≥ 3 unidades, 5 %), luego la oferta de inauguración si la fecha está en vigencia (5 %, del 01 al 12 de diciembre de 2026). Siempre se aplica un **piso de margen** de 25 % sobre el precio de venta. Todo es configurable por gerencia en `parametros`.
+- **Segmentos (frente E-Commerce):** taller recurrente a crédito, taller de contado, particular recurrente (2+ compras) y particular de una compra. Cada uno tiene descuento base, descuento por volumen (desde 3 unidades) y SLA de respuesta, en la tabla `reglas_segmento`:
+
+  | Segmento | Base | Volumen | Responder en |
+  |---|---|---|---|
+  | Taller recurrente a crédito | 3 % | 8 % | 30 min |
+  | Taller de contado | 0 % | 5 % | 60 min |
+  | Particular recurrente | 3 % | 5 % | 60 min |
+  | Particular de una compra | 0 % | 0 % | 60 min |
+
+- **Precio:** **un solo descuento por cotización, el mayor** entre el del segmento (o su volumen) y la oferta de inauguración (5 %, del 1 al 12 de diciembre de 2026); no se acumulan. La oferta no aplica a referencias sin cobertura para una promoción. Redondeo **hacia arriba** a $100 y **piso de margen** de 25 % sobre el precio de venta. Margen, oferta y vigencia los cambia gerencia en `parametros`.
 - **Vigencia:** 48 h desde la respuesta, sin pasar el último día de la oferta.
 - **Sin reserva de inventario** (está fuera de alcance): al ganar, el descuento es atómico y, si ya no alcanza, la API responde 409.
 - **La IA no fija precios:** las oraciones del borrador con cifras, porcentajes o descuentos se eliminan, y el precio lo agrega la API.

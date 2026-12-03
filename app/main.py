@@ -28,6 +28,15 @@ async def ciclo_vida(app: FastAPI):
         raise RuntimeError("JWT_SECRET falta o es corto (mínimo 32 caracteres). Revise el archivo .env.")
     if not cfg.config.database_path.exists():
         raise RuntimeError("La base no existe. Ejecute primero: python scripts/cargar_csv.py")
+    from app.db import conectar
+    from app.services.segmentos import asegurar_esquema
+    con = conectar()
+    try:
+        agregado = asegurar_esquema(con)  # bases creadas antes de las reglas por segmento
+        if agregado:
+            log.info("Migración aplicada: %s", ", ".join(agregado))
+    finally:
+        con.close()
     parar = asyncio.Event()
     tarea = asyncio.create_task(bucle_seguimientos(parar)) if cfg.config.seguimiento_activo else None
     log.info("Carsystem API %s · correo=%s · gemini=%s · make=%s", __version__, cfg.config.modo_correo,

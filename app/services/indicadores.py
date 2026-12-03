@@ -2,18 +2,77 @@
 from __future__ import annotations
 
 import sqlite3
+import math
 import statistics
 from datetime import date
 
 from app.db import obtener_parametros
+from app.services import segmentos
 
 
 DIAS_JUL_SEP = 92  # 1 de julio a 30 de septiembre de 2026 (periodo de unidades_vendidas_jul_sep)
 
-# Punto de reorden (INV-01): demanda diaria × días de reposición + stock mínimo (colchón de seguridad).
+# Punto de reorden (INV-01, frente E-Commerce). Se calcula con la demanda real, no con stock_minimo
+# (el caso muestra que stock_minimo no sigue la demanda):
+#   demanda_diaria  = unidades jul–sep ÷ 92
+#   stock_seguridad = máx(1, ⌈demanda × 7 días⌉)        (0 si la referencia no rota)
+#   punto_reorden   = ⌈demanda × días de reposición + stock_seguridad⌉
+DIAS_SEGURIDAD = 7
+CICLO_PEDIDO_DIAS = 30        # el pedido sugerido cubre la reposición + 30 días de demanda
+UMBRAL_VIGILAR_DIAS = 60      # cobertura por debajo → «vigilar»
+UMBRAL_SOBRESTOCK_DIAS = 180  # cobertura por encima → «sobrestock»
+
+
+def _techo_sql(x: str) -> str:
+    return f"(CAST(ROUND({x}, 6) AS INTEGER) + (ROUND({x}, 6) > CAST(ROUND({x}, 6) AS INTEGER)))"
+
+
+_UNIDADES = "COALESCE(e.unidades_vendidas_jul_sep, 0)"
+_DEMANDA = f"({_UNIDADES} * 1.0 / {DIAS_JUL_SEP})"
+SQL_STOCK_SEGURIDAD = f"(CASE WHEN {_UNIDADES} = 0 THEN 0 ELSE MAX(1, {_techo_sql(f'{_DEMANDA} * {DIAS_SEGURIDAD}')}) END)"
 SQL_PUNTO_REORDEN = (
-    "CAST(((COALESCE(e.unidades_vendidas_jul_sep, 0) * 1.0 / 92) * e.tiempo_reposicion_dias + e.stock_minimo) + 0.999 AS INTEGER)"
+    f"(CASE WHEN {_UNIDADES} = 0 THEN 0 "
+    f"ELSE {_techo_sql(f'{_DEMANDA} * e.tiempo_reposicion_dias + {SQL_STOCK_SEGURIDAD}')} END)"
 )
+
+
+def apto_promocion(stock: int, unidades: int | None, reposicion_dias: int) -> bool:
+    """La cobertura aguanta una demanda duplicada hasta que llegue la reposición (con su colchón)."""
+    unidades = unidades or 0
+    if unidades == 0:
+        return True
+    cobertura = stock / (unidades / DIAS_JUL_SEP)
+    return cobertura >= 2 * (reposicion_dias + DIAS_SEGURIDAD)
+
+
+def reorden(conn: sqlite3.Connection) -> list[dict]:
+    """Punto de reorden, cobertura, estado y pedido sugerido por referencia (con el stock físico disponible)."""
+    salida = []
+    for r in conn.execute(
+            f"SELECT e.sku, p.producto, p.categoria, e.stock_registrado_hoja, e.stock_fisico_conteo, e.stock_disponible, "
+            f"e.stock_minimo, e.tiempo_reposicion_dias, e.costo_promedio_cop, {_UNIDADES} AS unidades, "
+            f"{SQL_STOCK_SEGURIDAD} AS stock_seguridad, {SQL_PUNTO_REORDEN} AS punto_reorden "
+            f"FROM existencias e JOIN productos p ON p.sku = e.sku ORDER BY e.sku"):
+        r = dict(r)
+        demanda = r["unidades"] / DIAS_JUL_SEP
+        cobertura = round(r["stock_disponible"] / demanda, 1) if demanda else None
+        if not r["unidades"]:
+            estado = "sin_rotacion"
+        elif r["stock_disponible"] <= r["punto_reorden"]:
+            estado = "reordenar"
+        elif cobertura < UMBRAL_VIGILAR_DIAS:
+            estado = "vigilar"
+        elif cobertura > UMBRAL_SOBRESTOCK_DIAS:
+            estado = "sobrestock"
+        else:
+            estado = "ok"
+        objetivo = math.ceil(round(demanda * (r["tiempo_reposicion_dias"] + CICLO_PEDIDO_DIAS) + r["stock_seguridad"], 6))
+        r.update(demanda_diaria=round(demanda, 3), cobertura_dias=cobertura, estado=estado,
+                 apto_promocion=apto_promocion(r["stock_disponible"], r["unidades"], r["tiempo_reposicion_dias"]),
+                 pedido_sugerido=max(0, objetivo - r["stock_disponible"]) if estado == "reordenar" else 0,
+                 valor_ajuste_cop=(r["stock_fisico_conteo"] - r["stock_registrado_hoja"]) * r["costo_promedio_cop"])
+        salida.append(r)
+    return salida
 
 
 def _mediana(valores: list[float]) -> float | None:
@@ -210,6 +269,8 @@ def rfm(conn: sqlite3.Connection) -> dict:
         f["M"] = puntuar(ms, f["m"])
         total = f["R"] + f["F"] + f["M"]
         f["segmento_rfm"] = "Campeón" if total >= 8 else "Leal" if total >= 6 else "En riesgo" if f["R"] == 1 else "Ocasional"
+        f["segmento_comercial"] = segmentos.clasificar(f["segmento"], f["condicion_pago"], f["f"])
+        f["segmento_comercial_nombre"] = segmentos.NOMBRES[f["segmento_comercial"]]
         f["frecuencia"] = f.pop("f")
         f["valor_cop"] = f.pop("m")
     filas.sort(key=lambda x: (-(x["R"] + x["F"] + x["M"]), -x["valor_cop"]))

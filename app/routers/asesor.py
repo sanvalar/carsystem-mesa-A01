@@ -11,6 +11,7 @@ from app.schemas import BorradorEntrada, CierreEntrada
 from app.security import auditar, ip_cliente, solo_asesor_o_admin
 from app.services import flujo
 from app.services.indicadores import SQL_PUNTO_REORDEN
+from app.services.indicadores import reorden as indicadores_reorden
 
 router = APIRouter(prefix="/api", tags=["Asesor"], dependencies=[Depends(solo_asesor_o_admin)])
 
@@ -164,6 +165,11 @@ def inventario(conn: sqlite3.Connection = Depends(obtener_conexion)):
         "ROUND(COALESCE(e.unidades_vendidas_jul_sep, 0) / 92.0, 3) AS demanda_diaria, "
         f"{SQL_PUNTO_REORDEN} AS punto_reorden, e.stock_disponible <= {SQL_PUNTO_REORDEN} AS reordenar "
         "FROM existencias e JOIN productos p ON p.sku = e.sku ORDER BY e.sku")]
+    extra = {r["sku"]: r for r in indicadores_reorden(conn)}
+    for f in filas:
+        x = extra[f["sku"]]
+        f.update(stock_seguridad=x["stock_seguridad"], cobertura_dias=x["cobertura_dias"], estado=x["estado"],
+                 apto_promocion=x["apto_promocion"], pedido_sugerido=x["pedido_sugerido"])
     return {
         "totales": {"registrado_hoja": sum(f["stock_registrado_hoja"] for f in filas),
                     "fisico_conteo": sum(f["stock_fisico_conteo"] for f in filas),

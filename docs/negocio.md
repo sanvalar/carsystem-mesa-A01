@@ -9,8 +9,8 @@
 | Marketing: tres campañas con ROAS y escenario −20 % | Cumple: 5 campañas; ROAS CMP-01 0,09 y CMP-02 1,81 (pauta total 1,07); con −20 % y las mismas ventas, CMP-02 sigue en $340.000 por venta | Gerencia → Campañas; `/api/analitica/campanas` |
 | Marketing: costo máximo por venta y alerta en Make bajo el umbral | Cumple: umbral = ROAS de equilibrio 3,1 (1 ÷ margen 32,4 %); costo máximo $202.000 por venta; la alerta llegó a Marketing el 2 dic | Botón «Enviar alerta de ROAS a Make»; `docs/make.md` |
 | Contenidos: 12 preguntas, A/B del recordatorio, precisión de la IA y 3 ataques | Cumple: 12 preguntas; recordatorio A y B en el flujo; Gemini 10 de 10 PQR; 4 de 4 ataques resistidos | `/api/preguntas`; tablero A/B; Gerencia → Evaluación de la IA |
-| E-Commerce: segmentos RFM, oferta con vigencia, margen mínimo y pruebas de precio | Cumple: 4 segmentos RFM; oferta 5 % del 1 al 12 dic; margen mínimo 25 %; 8 pruebas de precio en verde | Gerencia → RFM; `tests/test_precios.py`; `/api/oferta` |
-| E-Commerce: punto de reorden (INV-01) | Cumple: la API trabaja con el conteo físico (127, no 284) y alerta el reorden | Inventario → Punto de reorden |
+| E-Commerce: segmentos con regla y valor, oferta con vigencia, margen mínimo y pruebas de precio | Cumple: 4 segmentos con regla de precio y SLA que aplica la API (un solo descuento, el mayor); valor por segmento; oferta 5 % del 1 al 12 dic solo con cobertura; margen mínimo 25 %; pruebas de precio en verde | Gerencia → RFM y segmentos; `tests/test_precios.py`; `/api/analitica/segmentos` |
+| E-Commerce: punto de reorden (INV-01) | Cumple: punto con stock de seguridad de 7 días de demanda sobre el conteo físico (127, no 284); estados reordenar, vigilar, sobrestock y sin rotación, con pedido sugerido | Inventario |
 
 ## 2. Lectura del tablero
 

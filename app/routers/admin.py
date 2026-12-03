@@ -108,9 +108,9 @@ def actualizar_parametro(clave: str, entrada: ParametroEntrada, request: Request
     try:
         if fila["tipo"] == "numero":
             n = float(valor)
-            if n < 0 or (clave in ("margen_minimo", "descuento_volumen_taller", "oferta_pct") and n >= 1):
+            if n < 0 or (clave in ("margen_minimo", "oferta_pct") and n >= 1):
                 raise ValueError
-            if clave in ("descuento_volumen_taller", "oferta_pct") and n > 0.30:
+            if clave == "oferta_pct" and n > 0.30:
                 raise ValueError
         elif fila["tipo"] == "fecha":
             date.fromisoformat(valor)
@@ -251,6 +251,12 @@ def analitica_campanas(conn: sqlite3.Connection = Depends(obtener_conexion)):
 @router.get("/analitica/rfm", summary="Cartera RFM (solo gerencia)")
 def analitica_rfm(conn: sqlite3.Connection = Depends(obtener_conexion)):
     return indicadores.rfm(conn)
+
+
+@router.get("/analitica/segmentos", summary="Reglas por segmento comercial y valor por segmento (solo gerencia)")
+def analitica_segmentos(conn: sqlite3.Connection = Depends(obtener_conexion)):
+    from app.services import segmentos
+    return {"reglas": segmentos.reglas(conn), "valor": segmentos.valor_por_segmento(conn)}
 
 
 @router.get("/campanas/codigos", summary="Códigos de atribución (?c=...)")

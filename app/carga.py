@@ -56,8 +56,6 @@ PARAMETROS_INICIALES = [
     # clave, valor, tipo, descripción
     ("margen_minimo", "0.25", "numero", "Margen mínimo sobre el precio de venta: precio ≥ costo / (1 − margen)."),
     ("vigencia_horas", "48", "numero", "Horas de vigencia de una oferta."),
-    ("umbral_volumen_taller", "3", "numero", "Unidades mínimas para el descuento por volumen a talleres."),
-    ("descuento_volumen_taller", "0.05", "numero", "Descuento por volumen para el segmento Taller."),
     ("oferta_nombre", "Oferta de inauguración", "texto", "Nombre de la oferta temporal."),
     ("oferta_pct", "0.05", "numero", "Descuento de la oferta de inauguración (0 = desactivada)."),
     ("oferta_inicio", "2026-12-01", "fecha", "Primer día de la oferta."),
@@ -313,6 +311,12 @@ def cargar_datos(conn: sqlite3.Connection) -> dict:
              p["estado"], _int(p["dias_resolucion"]), _nulo(p["responsable"])),
         )
     resumen["pqr"] = len(pqrs)
+
+    # --- reglas por segmento comercial (frente E-Commerce) --------------
+    from app.services.segmentos import REGLAS_INICIALES
+    conn.executemany(
+        "INSERT INTO reglas_segmento (segmento, descuento_base, descuento_volumen, umbral_volumen, sla_respuesta_min, "
+        "prioridad, canal_principal, mensaje) VALUES (?,?,?,?,?,?,?,?)", REGLAS_INICIALES)
 
     # --- parámetros, prompts y base de conocimiento -------------------
     for clave, valor, tipo, desc in PARAMETROS_INICIALES:

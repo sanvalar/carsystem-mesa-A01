@@ -51,7 +51,7 @@ Material listo para usar en Canva: logo oficial en `app/static/img/` (`logotipo.
   >
   > Elige la marca, la línea y el año de tu vehículo, mira el precio y la disponibilidad, y recibe tu cotización en segundos. Si no tenemos existencias, un asesor te confirma el plazo y la compatibilidad.
   >
-  > Hasta el 12 de diciembre tienes 5 % de descuento de inauguración, y los talleres un 5 % adicional desde 3 unidades.
+  > Hasta el 12 de diciembre tienes 5 % de descuento de inauguración. Si eres taller, desde 3 unidades tienes hasta 8 % por volumen (siempre te aplicamos el mayor descuento).
   >
   > **[Cotiza aquí]** → `carsystem-mesa-a01.onrender.com/?c=WA-LANZ01`
   >
@@ -97,7 +97,7 @@ Material listo para usar en Canva: logo oficial en `app/static/img/` (`logotipo.
 | Cotización | 37 cotizaciones · mediana 4 h | 8 cotizaciones · mediana 4 h |
 | Decisión | 20 ganadas (54 %); pierde por precio (7) y sin seguimiento (4) | 2 ganadas (25 %); pierde por respuesta tardía (2) |
 | Compra | 20 compras · $11,5 M (42 % de las ventas) · crédito 15–30 días | 2 compras · $0,24 M (1 %) |
-| Con el MVP | Respuesta en segundos, 5 % por volumen desde 3 unidades, recordatorio y posventa | Respuesta en segundos, oferta de inauguración y recordatorio A/B |
+| Con el MVP | Respuesta en 30 min como máximo (SLA), 3 % base y 8 % por volumen desde 3 unidades, recordatorio y posventa | Respuesta en segundos, oferta de inauguración y recordatorio A/B |
 
 ### Embudo de las campañas (5 campañas, datos de `campanas.csv`)
 

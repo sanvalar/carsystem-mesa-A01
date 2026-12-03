@@ -12,6 +12,7 @@ from app.db import ahora, conexion, iso, obtener_parametros, parse
 from app.security import auditar
 from app.services import ia, seguimientos
 from app.services.notificaciones import cuerpo_cotizacion, enviar_correo, enviar_make
+from app.services import segmentos
 from app.services.precios import calcular_cotizacion
 
 TEXTO_LEY_1581 = "ley1581-v1"
@@ -58,9 +59,16 @@ def _cliente_para_solicitud(conn, d: dict, ip: str) -> str:
     return cliente_id
 
 
+def _apto(producto: dict) -> bool:
+    """¿La referencia aguanta una promoción sin quedarse sin existencias? (regla de E-Commerce)."""
+    from app.services.indicadores import apto_promocion
+    return apto_promocion(producto["stock_disponible"], producto.get("unidades_vendidas_jul_sep"),
+                          producto.get("tiempo_reposicion_dias") or 0)
+
+
 def _datos_producto(conn, sku: str) -> dict:
     fila = conn.execute(
-        "SELECT p.*, e.stock_disponible, e.costo_promedio_cop, e.tiempo_reposicion_dias, "
+        "SELECT p.*, e.stock_disponible, e.costo_promedio_cop, e.tiempo_reposicion_dias, e.unidades_vendidas_jul_sep, "
         "  (SELECT MAX(requiere_confirmacion) FROM compatibilidades c WHERE c.sku = p.sku) AS requiere_confirmacion "
         "FROM productos p JOIN existencias e ON e.sku = p.sku WHERE p.sku = ?", (sku,)).fetchone()
     if not fila:
@@ -85,7 +93,7 @@ def crear_solicitud(conn: sqlite3.Connection, d: dict, ip: str) -> dict:
     try:
         conn.execute("BEGIN IMMEDIATE")
         cliente_id = _cliente_para_solicitud(conn, d, ip)
-        segmento = conn.execute("SELECT segmento FROM clientes WHERE cliente_id = ?", (cliente_id,)).fetchone()[0]
+        segmento = segmentos.segmento_de_cliente(conn, cliente_id)
         sol = conn.execute(
             "INSERT INTO solicitudes (cliente_id, sku, cantidad, canal_origen, codigo_campana, campana_id, vehiculo, "
             "comentario, ip, creado_en) VALUES (?,?,?,?,?,?,?,?,?,?)",
@@ -95,8 +103,8 @@ def crear_solicitud(conn: sqlite3.Connection, d: dict, ip: str) -> dict:
 
         params = obtener_parametros(conn)
         precio = calcular_cotizacion(precio_lista=producto["precio_cop"], costo=producto["costo_promedio_cop"],
-                                     cantidad=d["cantidad"], segmento=segmento, parametros=params,
-                                     momento=hora_solicitud)
+                                     cantidad=d["cantidad"], regla=segmentos.regla(conn, segmento), parametros=params,
+                                     momento=hora_solicitud, apto_promocion=_apto(producto))
         hay_existencias = producto["stock_disponible"] >= d["cantidad"]
         hora_respuesta = ahora() if hay_existencias else None
         segundos = round(time.perf_counter() - t0, 3) if hora_respuesta else None
@@ -132,12 +140,13 @@ def crear_solicitud(conn: sqlite3.Connection, d: dict, ip: str) -> dict:
         "tipo_respuesta": "automatica" if hay_existencias else "pendiente",
         "producto": {"sku": producto["sku"], "nombre": producto["producto"], "marca": producto["marca"]},
         "hora_solicitud": iso(hora_solicitud),
+        "segmento": segmento, "sla_respuesta_min": precio["sla_respuesta_min"],
     }
     if hay_existencias:
         respuesta.update({
             "precio_unitario": precio["precio_unitario"], "precio_lista": precio["precio_lista"],
             "descuento_pct": precio["descuento_pct"], "total": precio["total"], "cantidad": d["cantidad"],
-            "vigencia_hasta": iso(precio["vigencia_hasta"]), "reglas": precio["reglas"],
+            "vigencia_hasta": iso(precio["vigencia_hasta"]), "reglas": precio["reglas"], "avisos": precio["avisos"],
             "hora_respuesta": iso(hora_respuesta), "segundos_respuesta": segundos,
             "mensaje": "Cotización generada y enviada a su correo.",
         })
@@ -213,10 +222,10 @@ def confirmar_bandeja(conn, cot: dict, borrador: str, usuario: dict, ip: str) ->
     momento = ahora()
     # Se recalcula el precio al confirmar (la vigencia corre desde el envío).
     producto = _datos_producto(conn, cot["sku"])
-    segmento = conn.execute("SELECT segmento FROM clientes WHERE cliente_id = ?", (cot["cliente_id"],)).fetchone()[0]
+    segmento = segmentos.segmento_de_cliente(conn, cot["cliente_id"])
     precio = calcular_cotizacion(precio_lista=producto["precio_cop"], costo=producto["costo_promedio_cop"],
-                                 cantidad=cot["cantidad"], segmento=segmento,
-                                 parametros=obtener_parametros(conn), momento=momento)
+                                 cantidad=cot["cantidad"], regla=segmentos.regla(conn, segmento),
+                                 parametros=obtener_parametros(conn), momento=momento, apto_promocion=_apto(producto))
     borrador_limpio, alertas = ia.filtrar_borrador(borrador)
     segundos = (momento - parse(cot["hora_solicitud"])).total_seconds()
     conn.execute(

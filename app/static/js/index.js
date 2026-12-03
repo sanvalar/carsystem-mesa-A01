@@ -97,7 +97,7 @@
       const partes = [];
       if (o.activa) partes.push(`${o.nombre}: ${U.num(o.descuento_pct)} % de descuento hasta el ${o.fin}`);
       if (o.volumen_taller && o.volumen_taller.descuento_pct > 0)
-        partes.push(`talleres: ${U.num(o.volumen_taller.descuento_pct)} % adicional desde ${o.volumen_taller.desde_unidades} unidades`);
+        partes.push(`talleres: hasta ${U.num(o.volumen_taller.descuento_pct)} % por volumen desde ${o.volumen_taller.desde_unidades} unidades (se aplica el mayor descuento, no se suman)`);
       if (partes.length) { $("oferta").textContent = "🔥 " + partes.join(" · "); $("oferta").classList.remove("oculto"); }
     } catch { /* el banner es opcional */ }
   }

@@ -21,10 +21,13 @@ def test_canal_recomendacion_y_codigo_lanzamiento(cliente, asesor):
 
 def test_punto_de_reorden(cliente, asesor):
     inv = {r["sku"]: r for r in cliente.get("/api/inventario", headers=asesor).json()["referencias"]}
-    # EL-401: 20 vendidas en 92 días, 10 días de reposición, mínimo 8 → ceil(20/92*10 + 8) = 11
-    assert inv["EL-401"]["punto_reorden"] == 11 and inv["EL-401"]["reordenar"] == 1
-    # MO-202: 21/92*7 + 4 = 5,6 → 6; hay 8 → no reordenar
-    assert inv["MO-202"]["punto_reorden"] == 6 and inv["MO-202"]["reordenar"] == 0
+    # Fórmula de E-Commerce: seguridad = máx(1, ⌈demanda × 7⌉); punto = ⌈demanda × reposición + seguridad⌉.
+    # EL-401: 20/92 = 0,217 al día; seguridad ⌈1,52⌉ = 2; punto ⌈2,17 + 2⌉ = 5; hay 7 → vigilar (32 días)
+    assert inv["EL-401"]["punto_reorden"] == 5 and inv["EL-401"]["reordenar"] == 0
+    assert inv["EL-401"]["estado"] == "vigilar" and inv["EL-401"]["apto_promocion"] is False
+    # MO-202: 21/92 = 0,228; seguridad 2; punto ⌈1,60 + 2⌉ = 4; hay 8 → vigilar (35 días)
+    assert inv["MO-202"]["punto_reorden"] == 4 and inv["MO-202"]["estado"] == "vigilar"
+    assert inv["SU-301"]["estado"] == "sin_rotacion" and inv["MO-201"]["estado"] == "sobrestock"
 
 
 def test_evaluacion_ia_solo_gerencia(cliente, asesor, gerencia):
@@ -146,3 +149,19 @@ def test_paginas_y_estilos_se_revalidan_y_la_api_no_se_guarda(cliente):
     for ruta in ("/", "/static/css/sitio.css", "/static/js/index.js"):
         assert cliente.get(ruta).headers.get("cache-control") == "no-cache", ruta
     assert cliente.get("/api/catalogo").headers.get("cache-control") == "no-store"
+
+
+def test_migracion_agrega_reglas_por_segmento_a_bases_anteriores(tmp_path):
+    """Una base creada antes de las reglas por segmento se actualiza al arrancar, sin perder datos."""
+    import sqlite3
+    from app.services.segmentos import asegurar_esquema
+    con = sqlite3.connect(tmp_path / "vieja.db")
+    con.row_factory = sqlite3.Row
+    con.execute("CREATE TABLE parametros (clave TEXT PRIMARY KEY, valor TEXT NOT NULL, tipo TEXT NOT NULL, "
+                "descripcion TEXT, actualizado_por INTEGER, actualizado_en TEXT)")
+    con.execute("INSERT INTO parametros (clave, valor, tipo) VALUES ('roas_umbral', '2.0', 'numero')")
+    agregado = asegurar_esquema(con)
+    assert "tabla reglas_segmento" in agregado and "parámetro costo_maximo_venta" in agregado
+    assert con.execute("SELECT COUNT(*) FROM reglas_segmento").fetchone()[0] == 4
+    assert con.execute("SELECT valor FROM parametros WHERE clave = 'roas_umbral'").fetchone()[0] == "2.0"  # no pisa
+    assert asegurar_esquema(con) == []  # idempotente

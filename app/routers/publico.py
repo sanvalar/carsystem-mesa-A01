@@ -100,8 +100,14 @@ def oferta(conn: sqlite3.Connection = Depends(obtener_conexion)):
     activa = oferta_activa(p, ahora())
     return {"activa": activa, "nombre": p.get("oferta_nombre"), "descuento_pct": round(float(p.get("oferta_pct", 0)) * 100, 1),
             "inicio": p.get("oferta_inicio"), "fin": p.get("oferta_fin"),
-            "volumen_taller": {"desde_unidades": int(p.get("umbral_volumen_taller", 0)),
-                               "descuento_pct": round(float(p.get("descuento_volumen_taller", 0)) * 100, 1)}}
+            "volumen_taller": _volumen_talleres(conn), "acumulable": False}
+
+
+def _volumen_talleres(conn: sqlite3.Connection) -> dict:
+    """Mayor descuento por volumen para talleres (regla por segmento). No se acumula con la oferta."""
+    fila = conn.execute("SELECT MAX(descuento_volumen) AS pct, MIN(umbral_volumen) AS desde FROM reglas_segmento "
+                        "WHERE segmento LIKE 'taller%'").fetchone()
+    return {"desde_unidades": int(fila["desde"] or 0), "descuento_pct": round(float(fila["pct"] or 0) * 100, 1)}
 
 
 @router.get("/preguntas", summary="Preguntas frecuentes (base de conocimiento)")

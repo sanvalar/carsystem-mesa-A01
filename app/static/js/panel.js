@@ -243,6 +243,9 @@
   }
 
   // --------------------------- inventario ---------------------------
+  const ESTADO_REORDEN = { reordenar: ["Reordenar", "ins-mal"], vigilar: ["Vigilar", "ins-alerta"], ok: ["OK", "ins-ok"],
+    sobrestock: ["Sobrestock", "ins-alerta"], sin_rotacion: ["Sin rotación", "ins-mal"] };
+
   async function cargarInventario() {
     const inv = await API.get("/api/inventario", auth);
     tabla($("t-inventario"), [
@@ -252,21 +255,26 @@
       { t: "Mínimo", k: "stock_minimo", num: true },
       { t: "Demanda/día", f: f => U.num(f.demanda_diaria, 2), num: true },
       { t: "Reposición (d)", k: "tiempo_reposicion_dias", num: true },
+      { t: "Seguridad", k: "stock_seguridad", num: true },
       { t: "Punto de reorden", k: "punto_reorden", num: true },
-      { t: "Estado", f: f => f.reordenar ? el("span", { class: "insignia ins-alerta", text: "Pedir" }) : el("span", { class: "insignia ins-ok", text: "OK" }) },
+      { t: "Cobertura (d)", f: f => f.cobertura_dias == null ? "—" : U.num(f.cobertura_dias, 0), num: true },
+      { t: "Estado", f: f => el("span", { class: `insignia ${ESTADO_REORDEN[f.estado]?.[1] || "ins-ok"}`, text: ESTADO_REORDEN[f.estado]?.[0] || f.estado }) },
+      { t: "Pedido sugerido", f: f => f.pedido_sugerido ? f.pedido_sugerido : "—", num: true },
+      { t: "Promoción", f: f => f.apto_promocion ? "Sí" : el("span", { class: "insignia ins-alerta", text: "No" }) },
     ], inv.referencias);
     U.vaciar($("inv-totales")).append(el("div", { class: "aviso info",
       text: `INV-01: ${inv.totales.registrado_hoja} unidades registradas en la hoja frente a ${inv.totales.fisico_conteo} contadas físicamente (diferencia ${inv.totales.fisico_conteo - inv.totales.registrado_hoja}). La API trabaja con el disponible real: ${inv.totales.disponible} unidades.` }),
-      el("p", { class: "ayuda", text: "Punto de reorden = demanda diaria (ventas jul–sep ÷ 92 días) × días de reposición + stock mínimo, redondeado hacia arriba." }));
+      el("p", { class: "ayuda", text: "Punto de reorden = ⌈demanda diaria × días de reposición + stock de seguridad⌉, con demanda = ventas jul–sep ÷ 92 y seguridad = máx(1, ⌈demanda × 7 días⌉). Estados: reordenar (disponible ≤ punto), vigilar (< 60 días de cobertura), sobrestock (> 180), sin rotación. «Promoción: No» = la oferta no se aplica porque no aguanta el doble de demanda hasta la reposición." }));
   }
 
   // --------------------------- gerencia ---------------------------
   async function cargarGerencia() {
     if (!esAdmin) return;
-    const [catalogo, params, usuarios, campanas, rfm, respaldos, notif, aud] = await Promise.all([
+    const [catalogo, params, usuarios, campanas, rfm, respaldos, notif, aud, seg] = await Promise.all([
       API.get("/api/catalogo"), API.get("/api/parametros", auth), API.get("/api/usuarios", auth),
       API.get("/api/analitica/campanas", auth), API.get("/api/analitica/rfm", auth), API.get("/api/admin/respaldos", auth),
-      API.get("/api/notificaciones?limite=30", auth), API.get("/api/auditoria?limite=60", auth)]);
+      API.get("/api/notificaciones?limite=30", auth), API.get("/api/auditoria?limite=60", auth),
+      API.get("/api/analitica/segmentos", auth)]);
 
     // Precios
     const gp = U.vaciar($("g-precios")); const tp = el("table"); const msgP = el("div");
@@ -329,8 +337,22 @@
     // RFM
     const tr = el("table");
     tabla(tr, [{ t: "Cliente", f: c => `${c.cliente_id} · ${c.nombre}` }, { t: "Segmento", k: "segmento" }, { t: "R", k: "R", num: true }, { t: "F", k: "F", num: true }, { t: "M", k: "M", num: true },
-      { t: "Recencia (días)", k: "recencia_dias", num: true }, { t: "Compras", k: "frecuencia", num: true }, { t: "Valor", f: c => U.cop(c.valor_cop), num: true }, { t: "Grupo RFM", k: "segmento_rfm" }], rfm.clientes);
-    U.vaciar($("g-rfm")).append(el("p", { class: "ayuda", text: `Fecha de referencia: ${rfm.fecha_referencia}. Visible solo para gerencia.` }), el("div", { class: "tabla-scroll" }, tr));
+      { t: "Recencia (días)", k: "recencia_dias", num: true }, { t: "Compras", k: "frecuencia", num: true }, { t: "Valor", f: c => U.cop(c.valor_cop), num: true }, { t: "Segmento comercial", k: "segmento_comercial_nombre" }], rfm.clientes);
+    const tv = el("table");
+    tabla(tv, [{ t: "Segmento", k: "nombre" }, { t: "Clientes", k: "clientes", num: true }, { t: "Compras", k: "compras", num: true },
+      { t: "Ventas", f: v => U.cop(v.ventas_cop), num: true }, { t: "% ventas", f: v => `${U.num(v.pct_ventas, 1)} %`, num: true },
+      { t: "Ticket", f: v => U.cop(v.ticket_promedio_cop), num: true }, { t: "Utilidad bruta", f: v => U.cop(v.utilidad_bruta_cop), num: true },
+      { t: "Sin Ley 1581", k: "clientes_sin_autorizacion", num: true }], seg.valor);
+    const tg = el("table");
+    tabla(tg, [{ t: "Segmento", k: "nombre" }, { t: "Descuento base", f: r => `${U.num(r.descuento_base * 100, 0)} %`, num: true },
+      { t: "Por volumen", f: r => `${U.num(r.descuento_volumen * 100, 0)} % desde ${r.umbral_volumen}`, num: true },
+      { t: "Responder en", f: r => `${r.sla_respuesta_min} min`, num: true }, { t: "Canal", k: "canal_principal" }, { t: "Mensaje", k: "mensaje" }], seg.reglas);
+    U.vaciar($("g-rfm")).append(
+      el("h3", { class: "seccion", text: "Valor por segmento" }), el("div", { class: "tabla-scroll" }, tv),
+      el("h3", { class: "seccion", text: "Regla por segmento que aplica la API" }), el("div", { class: "tabla-scroll" }, tg),
+      el("p", { class: "ayuda", text: "Un solo descuento por cotización: el mayor entre el del segmento (o su volumen) y la oferta vigente. Siempre con piso de margen y redondeo hacia arriba a $100." }),
+      el("h3", { class: "seccion", text: "Cartera RFM" }),
+      el("p", { class: "ayuda", text: `Fecha de referencia: ${rfm.fecha_referencia}. Visible solo para gerencia.` }), el("div", { class: "tabla-scroll" }, tr));
 
     // Evaluación de IA
     const gia = U.vaciar($("g-ia"));
