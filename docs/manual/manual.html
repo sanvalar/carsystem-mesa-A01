@@ -126,6 +126,20 @@
     <li>Haga clic en <b>Entrar</b>. El sistema lo lleva a su pantalla según su rol.</li>
     <li>Para salir, use <b>Salir</b> arriba a la derecha. La sesión se cierra sola después de una hora.</li>
   </ol>
+  <h3>3.1 Usuarios de prueba</h3>
+  <p>Para probar el sistema hay un usuario por rol. Los correos son fijos; las contraseñas <b>las generó Render al azar</b> cuando se creó el servicio publicado (variables <code>CLAVE_GERENCIA</code>, <code>CLAVE_ASESOR</code> y <code>CLAVE_CLIENTE</code>). No están escritas en el código ni en el repositorio.</p>
+  <!--USUARIOS-->
+  <table class="usuarios">
+    <thead><tr><th>Rol</th><th>Correo de acceso</th><th>Contraseña</th></tr></thead>
+    <tbody>
+      <tr><td>Gerencia</td><td><code>gerencia.prueba@carsystem.test</code></td><td>Se entrega en el formulario docente</td></tr>
+      <tr><td>Asesor</td><td><code>asesor.prueba@carsystem.test</code></td><td>Se entrega en el formulario docente</td></tr>
+      <tr><td>Cliente</td><td><code>cliente.prueba@carsystem.test</code></td><td>Se entrega en el formulario docente</td></tr>
+    </tbody>
+  </table>
+  <!--/USUARIOS-->
+  <p>Estas contraseñas solo sirven en la dirección publicada (<b>carsystem-mesa-a01.onrender.com</b>). Al instalar el sistema en un computador con <code>iniciar.bat</code>, se generan otras distintas que quedan en el archivo <code>.env</code> de ese equipo.</p>
+
   <div class="caja aviso">
     Después de cinco intentos fallidos en un minuto, el sistema bloquea el ingreso un momento. Cada ingreso, bueno o fallido, queda registrado en la auditoría.<br>
     <b>No hay registro abierto:</b> las cuentas de asesor y gerencia las crea gerencia. Si necesita una, pídasela.

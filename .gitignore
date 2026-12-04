@@ -9,3 +9,6 @@ venv/
 .venv/
 .pytest_cache/
 var/
+
+# Material con contraseñas: solo para el formulario docente, nunca al repositorio
+entrega_privada/

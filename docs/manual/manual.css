@@ -73,3 +73,8 @@ dl { margin: 3mm 0; }
 dt { font-weight: 700; color: #0B1F3B; margin-top: 3mm; }
 dd { margin: .5mm 0 0 0; padding-left: 4mm; border-left: 2px solid #E8EDF2; }
 .cierre { margin-top: 10mm; color: #667382; font-size: 9.4pt; }
+
+code { font-family: Consolas, "Courier New", monospace; font-size: 8.8pt; background: #F3F6F9; padding: .3mm 1.2mm; border-radius: 1mm; }
+table.usuarios td:last-child { font-family: Consolas, "Courier New", monospace; }
+table.usuarios code { background: none; padding: 0; }
+.privado { border: 2px solid #C92A2A; background: #FDECEC; color: #8A1C1C; padding: 3mm 4mm; margin: 4mm 0; font-size: 9.4pt; }
